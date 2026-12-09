@@ -1,12 +1,17 @@
+import {useCallback, useState} from "react"
 import Filtro from "../components/Filtro.jsx"
 import Buscador from "../components/Buscador.jsx"
 import Paginacion from "../components/Paginacion.jsx"
 import Bloque from "../components/Bloque.jsx"
+import SinResultados from "../components/SinResultados.jsx"
+import {useSubirAlCambiarPagina} from "../hooks/UseSubirAlCambiarPagina.jsx"
 import {useRazaContext} from "../context/RazasC.jsx"
 import {Loading} from "../components/Loading.jsx"
 import {FILTRO_DEFECTO, useListaPaginada} from "../hooks/UseListaPaginada.jsx"
 
 import '../css/listaRazas.css'
+
+const OBJETOS_POR_PAGINA = 12
 
 /**
  * Componente que muestra una lista de razas
@@ -15,7 +20,10 @@ import '../css/listaRazas.css'
 export default function ListaRazas() {
 
     const {razas, loading, error} = useRazaContext()
-    const lista = useListaPaginada(razas)
+    const lista = useListaPaginada(razas, OBJETOS_POR_PAGINA)
+    const [filtrosAbiertos, setFiltrosAbiertos] = useState(false)
+    const cerrarFiltros = useCallback(() => setFiltrosAbiertos(false), [])
+    const inicioLista = useSubirAlCambiarPagina(lista.pagina)
 
     if (loading) {
         return <Loading/>
@@ -27,17 +35,22 @@ export default function ListaRazas() {
 
     return (
         <>
-            <Filtro grupos={lista.grupos} opciones={lista.opciones} filtro={lista.filtro} setFiltro={lista.setFiltro}
+            <Filtro abierto={filtrosAbiertos} onCerrar={cerrarFiltros}
+                    grupos={lista.grupos} opciones={lista.opciones} filtro={lista.filtro} setFiltro={lista.setFiltro}
                     resultados={lista.razasFiltradas.length} filtroDefault={FILTRO_DEFECTO}/>
-            <div id='area1'>
-                <h1>Lista de Razas</h1>
+            <div id='area1' className="razas-cabecera">
+                <h1>Razas de perro</h1>
+                <p className="razas-subtitulo">
+                    Explora <strong>{razas?.length || 0} razas</strong>, filtra por lo que buscas y guarda tus favoritas.
+                </p>
             </div>
-            <div id='area2'>
-                <div className="contenedor-lista">
-                    <Buscador filtro={lista.filtro} setFiltro={lista.setFiltro}
-                              resultados={lista.razasFiltradas.length} total={razas?.length || 0}/>
+            <div id='area2' className="razas-area">
+                <div className="contenedor-lista" ref={inicioLista}>
+                    <Buscador filtro={lista.filtro} setFiltro={lista.setFiltro} filtroDefault={FILTRO_DEFECTO}
+                              resultados={lista.razasFiltradas.length} total={razas?.length || 0}
+                              onAbrirFiltros={() => setFiltrosAbiertos(true)} filtrosAbiertos={filtrosAbiertos}/>
                     {lista.razasFiltradas.length === 0
-                        ? <p role="status">Ninguna raza coincide con los filtros.</p>
+                        ? <SinResultados onLimpiar={() => lista.setFiltro({...FILTRO_DEFECTO, orden: lista.filtro.orden})}/>
                         : <Bloque mapaElementos={lista.razasActuales}/>}
                 </div>
             </div>

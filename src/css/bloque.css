@@ -1,130 +1,136 @@
-.contenedorRazas {
+/* Tarjetas de razas */
+
+.rejilla-razas {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    width: 50%;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
 }
 
-.contenedorRazas .cartaRazas {
-    border: 1px solid var(--fondo-principal);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--fondo-formulario);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
+.tarjeta-raza {
     position: relative;
+    border-radius: var(--radio, 14px);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--sombra-suave);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-raza:hover,
+.tarjeta-raza:focus-within {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-elevada);
+}
+
+.tarjeta-raza-enlace {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
 }
 
-.cartaRazas .imagenPerroRazas {
-    width: 100%;
-    transition: transform 0.3s, filter 0.3s;
-}
-
-.cartaRazas:hover .imagenPerroRazas {
-    transform: scale(1.1);
-    filter: brightness(0.8);
-}
-
-.cartaRazas:hover .descripcion {
-    opacity: 1;
-    visibility: visible;
-}
-
-.descripcion {
-    background: rgba(0, 0, 0, 0.7);
-    color: #fff;
-    padding: 10px;
-    font-size: 14px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s;
-    border-radius: 5px;
-}
-
-.image-container {
-    display: flex;
-    justify-content: end;
+.tarjeta-raza-foto {
     position: relative;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 8px 8px 0 0;
+    background: rgba(47, 140, 186, 0.1);
 }
 
-@media screen and (max-width: 1200px) {
-    .contenedorRazas {
-        width: 70%;
-    }
+.tarjeta-raza-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
 }
 
-@media screen and (max-width: 900px) {
-    .contenedorRazas {
-        grid-template-columns: repeat(2, 1fr);
-        width: 80%;
-    }
+.tarjeta-raza:hover .tarjeta-raza-foto img {
+    transform: scale(1.06);
 }
 
-@media screen and (max-width: 600px) {
-    .contenedorRazas {
-        grid-template-columns: 1fr;
-        width: 100%;
-    }
+.tarjeta-raza-grupo {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(47, 140, 186, 0.92);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
-/*
- Icono de favoritos
- */
+.tarjeta-raza-cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px 18px;
+    color: var(--color-texto);
+    border-top: 4px solid var(--color-marca);
+}
 
-.header-container {
+.tarjeta-raza-cuerpo h2 {
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.tarjeta-raza-rasgos {
+    font-size: 0.9rem;
+    opacity: 0.75;
+}
+
+.tarjeta-raza-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+}
+
+.tarjeta-raza-datos li {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(47, 140, 186, 0.1);
+    font-size: 0.8rem;
+}
+
+.tarjeta-raza-favorito {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-bottom: 5px;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
 }
 
-.contenedorRazas .favorite-icon {
+.tarjeta-raza-favorito:hover {
+    transform: scale(1.12);
+}
+
+.tarjeta-raza-favorito img {
     width: 24px;
     height: 24px;
-    cursor: pointer;
-    transition: transform 0.2s;
 }
 
-.contenedorRazas .favorite-icon:hover {
-    transform: scale(1.2);
-}
-
-.cartaRazas h2 {
-    margin: 15px 0;
-    font-size: 18px;
-    color: var(--color-texto);
-}
-.boton-favorito {
-    background: none;
-    border: none;
-    padding: 4px;
-    cursor: pointer;
-    line-height: 0;
-}
-
-.boton-favorito:focus-visible,
-.cartaRazas a:focus-visible {
-    outline: 3px solid #ffbf47;
-    outline-offset: 2px;
-    border-radius: 4px;
-}
-
-.cartaRazas a:focus-visible .descripcion {
-    opacity: 1;
-    visibility: visible;
-}
-
-.cartaRazas .imagenPerroRazas {
-    height: auto;
+body.dark-mode .tarjeta-raza {
+    background: #2b2b2b;
+    border-color: rgba(255, 255, 255, 0.08);
 }

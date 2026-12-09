@@ -20,7 +20,7 @@ export default function Paginacion({pagina, totalPaginas, paginacion, pageNumber
                     onClick={() => paginacion(pagina - 1)}
                     aria-label="Página anterior"
                 >
-                    &lt;-
+                    ‹
                 </button>
                 {pageNumbers.map(numero => (
                     <button
@@ -40,7 +40,7 @@ export default function Paginacion({pagina, totalPaginas, paginacion, pageNumber
                     onClick={() => paginacion(pagina + 1)}
                     aria-label="Página siguiente"
                 >
-                    -&gt;
+                    ›
                 </button>
             </div>
 

@@ -1,7 +1,376 @@
+/* Página de razas y de favoritos */
+
 #area1 h1 {
     text-transform: uppercase;
     font-size: 50px;
     color: var(--color-texto);
     margin-bottom: 10px;
     padding-top: 20px;
+}
+
+body #area1.razas-cabecera {
+    flex-direction: column;
+    gap: 6px;
+    padding: 30px 20px 34px;
+    text-align: center;
+}
+
+body .razas-subtitulo {
+    color: var(--color-texto);
+    font-size: 1.25rem;
+    font-weight: 600;
+    max-width: 640px;
+    margin: 8px 0 18px;
+}
+
+body .razas-subtitulo strong {
+    color: var(--color-marca);
+}
+
+body.dark-mode .razas-subtitulo strong {
+    color: #5fb6e0;
+}
+
+body #area2.razas-area {
+    align-items: flex-start;
+    padding-top: 10px;
+}
+
+body .contenedor-lista {
+    width: min(1240px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* ---------- Barra de búsqueda ---------- */
+
+body .barra-razas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: var(--radio);
+    background: var(--fondo-principal);
+    box-shadow: var(--sombra-elevada);
+    border-top: 4px solid var(--color-marca);
+}
+
+body .barra-razas-fila {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+}
+
+body .buscador {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+body .buscador-icono {
+    position: absolute;
+    left: 16px;
+    font-size: 1rem;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+body .buscador-entrada,
+body .barra-razas-orden {
+    box-sizing: border-box;
+    height: 48px;
+    border-radius: 999px;
+    border: 2px solid rgba(47, 140, 186, 0.35);
+    background: var(--fondo-formulario);
+    color: var(--color-texto);
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body .buscador-entrada {
+    width: 100%;
+    padding: 0 20px 0 44px;
+}
+
+body .buscador-entrada::placeholder {
+    color: var(--color-texto);
+    opacity: 0.55;
+}
+
+body .buscador-entrada:focus,
+body .barra-razas-orden:focus {
+    border-color: var(--color-marca);
+    box-shadow: 0 0 0 4px rgba(47, 140, 186, 0.2);
+}
+
+body .barra-razas-orden {
+    padding: 0 16px;
+    cursor: pointer;
+}
+
+body .barra-razas-filtros {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 999px;
+    background: var(--color-marca);
+    color: #fff;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+body .barra-razas-filtros:hover {
+    background: var(--color-marca-oscuro);
+    transform: translateY(-1px);
+}
+
+body .barra-razas-contador {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: var(--color-acento);
+    color: #000;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Chips ---------- */
+
+body .barra-razas-atajos {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+}
+
+body .chip {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(47, 140, 186, 0.45);
+    background: transparent;
+    color: var(--color-texto);
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+body .chip:hover {
+    border-color: var(--color-marca);
+    background: rgba(47, 140, 186, 0.1);
+}
+
+body .chip--activo,
+body .chip--activo:hover {
+    background: var(--color-marca);
+    border-color: var(--color-marca);
+    color: #fff;
+}
+
+body .chip--quitar {
+    background: rgba(255, 191, 71, 0.2);
+    border-color: var(--color-acento);
+    font-size: 0.85rem;
+    padding: 5px 12px;
+}
+
+body .chip--quitar:hover {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: #000;
+}
+
+body .barra-razas-estado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+}
+
+body .buscador-resultados {
+    color: var(--color-texto);
+    opacity: 0.85;
+}
+
+body .barra-razas-activos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body .barra-razas-limpiar {
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: var(--color-marca);
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body.dark-mode .barra-razas-limpiar {
+    color: #5fb6e0;
+}
+
+/* ---------- Botones genéricos ---------- */
+
+body .boton-principal,
+body .boton-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+body .boton-principal {
+    background: var(--color-marca);
+    color: #fff;
+    border: 2px solid var(--color-marca);
+}
+
+body .boton-principal:hover {
+    background: var(--color-marca-oscuro);
+}
+
+body .boton-secundario {
+    background: transparent;
+    color: var(--color-texto);
+    border: 2px solid rgba(127, 127, 127, 0.4);
+}
+
+body .boton-secundario:hover {
+    border-color: var(--color-texto);
+}
+
+/* ---------- Sin resultados ---------- */
+
+body .sin-resultados {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--color-texto);
+}
+
+body .sin-resultados > span {
+    font-size: 3rem;
+}
+
+body .sin-resultados p {
+    font-size: 1.15rem;
+    max-width: 460px;
+}
+
+/* ---------- Paginación ---------- */
+
+body .paginacion {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0 30px;
+}
+
+body .paginacion > div:first-child {
+    display: flex;
+    gap: 6px;
+}
+
+body .paginacion button {
+    margin: 0;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 999px;
+    background: var(--fondo-formulario);
+    color: var(--color-texto);
+    font-size: 1.05rem;
+    box-shadow: var(--sombra-suave);
+}
+
+body .paginacion button:hover:not(.activo):not(:disabled) {
+    background: rgba(47, 140, 186, 0.15);
+    color: var(--color-texto);
+}
+
+body .paginacion > div:first-child > button:first-child,
+body .paginacion > div:first-child > button:last-child {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+body .paginacion button.activo {
+    background: var(--color-marca);
+    color: #fff;
+    font-weight: bold;
+}
+
+body .paginacion button:disabled {
+    background: var(--fondo-formulario);
+    color: var(--color-texto);
+    opacity: 0.35;
+}
+
+body .page-input {
+    margin-left: 6px;
+    font-size: 1rem;
+}
+
+body .page-input input {
+    width: 56px;
+    height: 44px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 2px solid rgba(47, 140, 186, 0.35);
+    font-size: 1rem;
+}
+
+@media screen and (max-width: 768px) {
+    body .barra-razas {
+        padding: 14px;
+    }
+
+    body .barra-razas-fila {
+        flex-wrap: wrap;
+    }
+
+    body .buscador {
+        flex-basis: 100%;
+    }
+
+    body .barra-razas-orden,
+    body .barra-razas-filtros {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0 12px;
+        justify-content: center;
+    }
+
+    body .razas-subtitulo {
+        font-size: 1.05rem;
+    }
 }
