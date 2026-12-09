@@ -1,4 +1,5 @@
 import {useCallback, useState} from "react"
+import {useSearchParams} from "react-router-dom"
 import Filtro from "../components/Filtro.jsx"
 import Buscador from "../components/Buscador.jsx"
 import Paginacion from "../components/Paginacion.jsx"
@@ -20,7 +21,12 @@ const OBJETOS_POR_PAGINA = 12
 export default function ListaRazas() {
 
     const {razas, loading, error} = useRazaContext()
-    const lista = useListaPaginada(razas, OBJETOS_POR_PAGINA)
+    // Desde el inicio se puede llegar con ?nombre=... o ?grupo=...
+    const [parametros] = useSearchParams()
+    const lista = useListaPaginada(razas, OBJETOS_POR_PAGINA, {
+        ...(parametros.get('nombre') && {nombre: parametros.get('nombre')}),
+        ...(parametros.get('grupo') && {grupo: parametros.get('grupo')}),
+    })
     const [filtrosAbiertos, setFiltrosAbiertos] = useState(false)
     const cerrarFiltros = useCallback(() => setFiltrosAbiertos(false), [])
     const inicioLista = useSubirAlCambiarPagina(lista.pagina)

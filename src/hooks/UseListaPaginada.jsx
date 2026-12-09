@@ -108,11 +108,12 @@ export function filtroRazas(razas, filtro) {
  * Hook que filtra y pagina una lista de razas
  * @param {Array} razas - Lista de razas
  * @param {number} objetosPorPagina - Elementos por página
+ * @param {Object} [filtroInicial] - Valores con los que empieza el filtro (p. ej. desde la URL)
  * @returns {Object} Estado del filtro y la paginación
  */
-export function useListaPaginada(razas, objetosPorPagina = 6) {
+export function useListaPaginada(razas, objetosPorPagina = 6, filtroInicial = {}) {
     const [pagina, setPagina] = useState(1)
-    const [filtro, setFiltroInterno] = useState(FILTRO_DEFECTO)
+    const [filtro, setFiltroInterno] = useState(() => ({...FILTRO_DEFECTO, ...filtroInicial}))
 
     // Al cambiar el filtro se vuelve a la primera página
     const setFiltro = (nuevoFiltro) => {

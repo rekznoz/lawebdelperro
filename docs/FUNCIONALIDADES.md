@@ -16,18 +16,23 @@ no se muestran correctamente en **GitHub Pages**. 😊
 - **Página**: `Inicio`
 - **Descripción**: Página principal.
 
-### **📷 Carrusel de Imágenes**
+### **🏠 Portada**
 
-https://github.com/user-attachments/assets/b37f6b90-efd3-4077-9fbb-ac6a199f1f3d
+Titular, buscador de razas (lleva a la lista ya filtrada), accesos a la lista y al test, cifras (razas, grupos y
+favoritos guardados) y un collage con tres fotos al azar de razas populares.
 
-### **💡 Presentación de Características**
+### **💡 ¿Qué puedes hacer aquí?**
 
-https://github.com/user-attachments/assets/234c2fab-9a30-4a0c-a049-a0ff8794c8a6
+Cuatro tarjetas que enlazan a la lista de razas, los filtros, el test y los favoritos.
 
 ### **⭐ Raza del día**
 
 Cada día se destaca una raza distinta (la misma para todos los visitantes durante ese día), con su foto, grupo,
 rasgos de personalidad, medidas, algunas puntuaciones, un enlace a su ficha y un botón para añadirla a favoritos.
+
+### **🗂️ Explora por grupo**
+
+Una tarjeta por grupo de razas, con la foto de su raza más popular, que abre la lista filtrada por ese grupo.
 
 ## **🐾 Razas**
 

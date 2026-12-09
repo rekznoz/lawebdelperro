@@ -41,7 +41,6 @@ body {
 /* ---------- Títulos de página y de sección ---------- */
 
 body #area1 h1,
-body .seccion-caracteristicas h2,
 body .raza-del-dia > h2 {
     font-size: clamp(2rem, 5vw, 3.1rem);
     font-weight: bold;
@@ -52,7 +51,6 @@ body .raza-del-dia > h2 {
 }
 
 body #area1 h1::after,
-body .seccion-caracteristicas h2::after,
 body .raza-del-dia > h2::after {
     content: "";
     display: block;
@@ -106,42 +104,6 @@ body .footer a:hover {
     color: var(--color-acento);
 }
 
-/* ---------- Inicio ---------- */
-
-body .carrusel {
-    border-radius: var(--radio);
-}
-
-body .carrusel .boton_carrusel {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-}
-
-body .contenedor-caracteristicas {
-    gap: 24px;
-    padding: 40px 20px 0;
-    flex-wrap: wrap;
-}
-
-body .caracteristica {
-    flex: 1 1 200px;
-    max-width: 260px;
-    padding: 24px 16px;
-    border-radius: var(--radio);
-    background: var(--fondo-formulario);
-    box-shadow: var(--sombra-suave);
-}
-
-body .caracteristica p {
-    width: 100%;
-    padding-top: 6px;
-}
-
-body .icon {
-    box-shadow: 0 6px 16px rgba(47, 140, 186, 0.35);
-}
-
 /* ---------- Puntuación con puntos ---------- */
 
 body .puntuacion {
@@ -165,84 +127,6 @@ body.dark-mode .punto--lleno {
     background: #5fb6e0;
 }
 
-/* ---------- Test de personalidad ---------- */
-
-body .test-titulo {
-    text-shadow: none;
-}
-
-body p.test-titulo {
-    font-size: 1.4rem;
-    margin-top: 6px;
-    opacity: 0.9;
-}
-
-body .contenedor-test {
-    width: min(720px, 100%);
-}
-
-body .pregunta {
-    border: none;
-    border-left: 6px solid var(--color-marca);
-    border-radius: var(--radio);
-    box-shadow: var(--sombra-suave);
-    padding: 18px 20px;
-}
-
-body .texto-pregunta {
-    float: left;
-    width: 100%;
-    margin-bottom: 12px;
-    font-size: 1.15rem;
-}
-
-body .texto-pregunta + * {
-    clear: both;
-}
-
-body .respueta {
-    display: flex;
-    align-items: center;
-    padding: 10px 12px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-body .respueta:hover {
-    background-color: rgba(47, 140, 186, 0.12);
-}
-
-body .respueta:has(input:checked) {
-    background-color: rgba(47, 140, 186, 0.22);
-    font-weight: bold;
-}
-
-body .entrada-respuesta {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-}
-
-body .boton-envio-test {
-    border-radius: 50px;
-    padding: 14px 20px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    background-color: var(--color-marca);
-}
-
-body .boton-envio-test:hover:not(:disabled) {
-    background-color: var(--color-marca-oscuro);
-}
-
-body .contenedor-resultado-test {
-    border: none;
-    border-radius: var(--radio);
-    box-shadow: var(--sombra-elevada);
-    text-align: center;
-}
-
 /* ---------- Accesibilidad: menos movimiento si el sistema lo pide ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -254,11 +138,6 @@ body .contenedor-resultado-test {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-
-    body .caracteristica {
-        opacity: 1;
-        transform: none;
-    }
 }
 
 /* ---------- Móvil ---------- */
@@ -268,10 +147,6 @@ body .contenedor-resultado-test {
     body #area2,
     body #area3 {
         padding: 16px 12px;
-    }
-
-    body .pregunta {
-        padding: 14px;
     }
 }
 
@@ -457,6 +332,48 @@ body.dark-mode .raza-del-dia-nota a {
     }
 }
 
+/* ---------- Botones genéricos ---------- */
+
+body .boton-principal,
+body .boton-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+body .boton-principal:disabled,
+body .boton-secundario:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+body .boton-principal {
+    background: var(--color-marca);
+    color: #fff;
+    border: 2px solid var(--color-marca);
+}
+
+body .boton-principal:hover {
+    background: var(--color-marca-oscuro);
+}
+
+body .boton-secundario {
+    background: transparent;
+    color: var(--color-texto);
+    border: 2px solid rgba(127, 127, 127, 0.4);
+}
+
+body .boton-secundario:hover {
+    border-color: var(--color-texto);
+}
+
 /* ---------- Tipografía ---------- */
 
 body,
@@ -470,7 +387,6 @@ body .pagina-error {
 
 body .header .contenedorHeader .titulo,
 body #area1 h1,
-body .seccion-caracteristicas h2,
 body .raza-del-dia > h2,
 body .raza-del-dia-info h3,
 body h1 {
