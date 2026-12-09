@@ -1,5 +1,3 @@
----
-
 ## ℹ️ **Nota Importante**
 
 Si llegaste aquí, te recomendamos visitar esta sección directamente en el repositorio de **GitHub**, ya que los enlaces
