@@ -3,6 +3,8 @@ import {useLoaderData} from "react-router-dom"
 import '../css/raza.css'
 import Galeria from "../components/Galeria.jsx"
 import {librasAKg, pulgadasACm} from "../utils/unidades.js"
+import Puntuacion from "../components/Puntuacion.jsx"
+import {ESTILOS_PELO, GRUPOS, PERSONALIDAD, TEXTURAS_PELO, traducir} from "../utils/traducciones.js"
 
 /**
  * Componente que muestra la página de una raza
@@ -32,20 +34,20 @@ export default function Raza() {
             <div id='area1'>
                 <div className="carta-texto-raza">
                     <h1>{nombre}</h1>
-                    <h2>{raza.general.shortDescription}</h2>
+                    <p className="subtitulo-raza">{raza.general.shortDescription}</p>
                     <p>{raza["general"]["longDescription"]}</p>
                 </div>
             </div>
             <div id='area2'>
 
                 <div className='estadisticas-raza'>
-                    <div className="seccion-raza animacion-hover">
+                    <div className="seccion-raza">
                         <h3>General</h3>
-                        <p><span className="negrita-raza">Grupo:</span> {raza["general"]["group"]}</p>
+                        <p><span className="negrita-raza">Grupo:</span> {traducir(GRUPOS, raza.general.group)}</p>
                         <p><span
-                            className="negrita-raza">Personalidad:</span> {raza["general"]["personalityTraits"].join(', ')}
+                            className="negrita-raza">Personalidad:</span> {raza.general.personalityTraits.map(rasgo => traducir(PERSONALIDAD, rasgo)).join(', ')}
                         </p>
-                        <p><span className="negrita-raza">Popularidad:</span> {raza["general"]["popularity"]}
+                        <p><span className="negrita-raza">Popularidad:</span> <Puntuacion valor={raza["general"]["popularity"]}/>
                         </p>
                         <p><span className="negrita-raza">Altura:</span> {pulgadasACm(raza.general.height)} cm</p>
                         <p><span className="negrita-raza">Peso:</span> {librasAKg(raza.general.weight)} kg</p>
@@ -53,71 +55,71 @@ export default function Raza() {
                             className="negrita-raza">Esperanza de vida:</span> {raza.general.lifespan} años</p>
                     </div>
 
-                    <div className="seccion-raza animacion-hover">
+                    <div className="seccion-raza">
                         <h3>Físico</h3>
-                        <p><span className="negrita-raza">Tamaño:</span> {raza["physical"]["size"]}</p>
+                        <p><span className="negrita-raza">Tamaño:</span> <Puntuacion valor={raza["physical"]["size"]}/></p>
                         <p><span
-                            className="negrita-raza">Longevidad (1-5):</span> {raza["physical"]["lifespan"]}
+                            className="negrita-raza">Longevidad:</span> <Puntuacion valor={raza["physical"]["lifespan"]}/>
                         </p>
                         <p><span
-                            className="negrita-raza">Frecuencia de babeo:</span> {raza["physical"]["droolingFrequency"]}
+                            className="negrita-raza">Frecuencia de babeo:</span> <Puntuacion valor={raza["physical"]["droolingFrequency"]}/>
                         </p>
                         <p><span
-                            className="negrita-raza">Estilo de pelaje:</span> {raza["physical"]["coatStyle"]}
+                            className="negrita-raza">Estilo de pelaje:</span> {traducir(ESTILOS_PELO, raza.physical.coatStyle)}
                         </p>
                         <p><span
-                            className="negrita-raza">Textura de pelaje:</span> {raza["physical"]["coatTexture"]}
+                            className="negrita-raza">Textura de pelaje:</span> {traducir(TEXTURAS_PELO, raza.physical.coatTexture)}
                         </p>
                         <p><span
-                            className="negrita-raza">Largo de pelaje:</span> {raza["physical"]["coatLength"]}
+                            className="negrita-raza">Largo de pelaje:</span> <Puntuacion valor={raza["physical"]["coatLength"]}/>
                         </p>
                         <p><span
                             className="negrita-raza">Doble capa:</span> {raza["physical"]["doubleCoat"] ? 'Sí' : 'No'}
                         </p>
                     </div>
 
-                    <div className="seccion-raza animacion-hover">
+                    <div className="seccion-raza">
                         <h3>Comportamiento</h3>
                         <p><span
-                            className="negrita-raza">Afecto familiar:</span> {raza["behavior"]["familyAffection"]}
+                            className="negrita-raza">Afecto familiar:</span> <Puntuacion valor={raza["behavior"]["familyAffection"]}/>
                         </p>
                         <p><span
-                            className="negrita-raza">Amigable con los niños:</span> {raza["behavior"]["childFriendly"]}
+                            className="negrita-raza">Amigable con los niños:</span> <Puntuacion valor={raza["behavior"]["childFriendly"]}/>
                         </p>
                         <p><span
-                            className="negrita-raza">Sociabilidad con otros perros:</span> {raza["behavior"]["dogSociability"]}
+                            className="negrita-raza">Sociabilidad con otros perros:</span> <Puntuacion valor={raza["behavior"]["dogSociability"]}/>
                         </p>
                         <p><span
-                            className="negrita-raza">Amigable con extraños:</span> {raza["behavior"]["friendlinessToStrangers"]}
+                            className="negrita-raza">Amigable con extraños:</span> <Puntuacion valor={raza["behavior"]["friendlinessToStrangers"]}/>
                         </p>
-                        <p><span className="negrita-raza">Juguetón:</span> {raza["behavior"]["playfulness"]}</p>
+                        <p><span className="negrita-raza">Juguetón:</span> <Puntuacion valor={raza["behavior"]["playfulness"]}/></p>
                         <p><span
-                            className="negrita-raza">Instintos protectores:</span> {raza["behavior"]["protectiveInstincts"]}
-                        </p>
-                        <p><span
-                            className="negrita-raza">Adaptabilidad:</span> {raza["behavior"]["adaptability"]}
+                            className="negrita-raza">Instintos protectores:</span> <Puntuacion valor={raza["behavior"]["protectiveInstincts"]}/>
                         </p>
                         <p><span
-                            className="negrita-raza">Frecuencia de ladrido:</span> {raza["behavior"]["barkingFrequency"]}
+                            className="negrita-raza">Adaptabilidad:</span> <Puntuacion valor={raza["behavior"]["adaptability"]}/>
+                        </p>
+                        <p><span
+                            className="negrita-raza">Frecuencia de ladrido:</span> <Puntuacion valor={raza["behavior"]["barkingFrequency"]}/>
                         </p>
                     </div>
 
-                    <div className="seccion-raza animacion-hover">
+                    <div className="seccion-raza">
                         <h3>Cuidados</h3>
                         <p><span
-                            className="negrita-raza">Cantidad de muda:</span> {raza["care"]["sheddingAmount"]}
+                            className="negrita-raza">Cantidad de muda:</span> <Puntuacion valor={raza["care"]["sheddingAmount"]}/>
                         </p>
                         <p><span
-                            className="negrita-raza">Frecuencia de aseo:</span> {raza["care"]["groomingFrequency"]}
+                            className="negrita-raza">Frecuencia de aseo:</span> <Puntuacion valor={raza["care"]["groomingFrequency"]}/>
                         </p>
                         <p><span
-                            className="negrita-raza">Necesidades de ejercicio:</span> {raza["care"]["exerciseNeeds"]}
+                            className="negrita-raza">Necesidades de ejercicio:</span> <Puntuacion valor={raza["care"]["exerciseNeeds"]}/>
                         </p>
                         <p><span
-                            className="negrita-raza">Necesidades de estimulación mental:</span> {raza["care"]["mentalStimulationNeeds"]}
+                            className="negrita-raza">Necesidades de estimulación mental:</span> <Puntuacion valor={raza["care"]["mentalStimulationNeeds"]}/>
                         </p>
                         <p><span
-                            className="negrita-raza">Dificultad de entrenamiento:</span> {raza["care"]["trainingDifficulty"]}
+                            className="negrita-raza">Dificultad de entrenamiento:</span> <Puntuacion valor={raza["care"]["trainingDifficulty"]}/>
                         </p>
                     </div>
                 </div>

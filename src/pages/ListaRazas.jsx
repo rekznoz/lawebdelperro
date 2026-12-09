@@ -1,4 +1,5 @@
 import Filtro from "../components/Filtro.jsx"
+import Buscador from "../components/Buscador.jsx"
 import Paginacion from "../components/Paginacion.jsx"
 import Bloque from "../components/Bloque.jsx"
 import {useRazaContext} from "../context/RazasC.jsx"
@@ -26,15 +27,19 @@ export default function ListaRazas() {
 
     return (
         <>
-            <Filtro grupos={lista.grupos} filtro={lista.filtro} setFiltro={lista.setFiltro}
-                    filtroDefault={FILTRO_DEFECTO}/>
+            <Filtro grupos={lista.grupos} opciones={lista.opciones} filtro={lista.filtro} setFiltro={lista.setFiltro}
+                    resultados={lista.razasFiltradas.length} filtroDefault={FILTRO_DEFECTO}/>
             <div id='area1'>
                 <h1>Lista de Razas</h1>
             </div>
             <div id='area2'>
-                {lista.razasFiltradas.length === 0
-                    ? <p role="status">Ninguna raza coincide con los filtros.</p>
-                    : <Bloque mapaElementos={lista.razasActuales}/>}
+                <div className="contenedor-lista">
+                    <Buscador filtro={lista.filtro} setFiltro={lista.setFiltro}
+                              resultados={lista.razasFiltradas.length} total={razas?.length || 0}/>
+                    {lista.razasFiltradas.length === 0
+                        ? <p role="status">Ninguna raza coincide con los filtros.</p>
+                        : <Bloque mapaElementos={lista.razasActuales}/>}
+                </div>
             </div>
             <div id='area3'>
                 {lista.totalPaginas > 1 && (

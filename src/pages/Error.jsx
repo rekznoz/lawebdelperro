@@ -15,7 +15,7 @@ export default function Error() {
     if (isRouteErrorResponse(error)) {
         estado = error.status
         mensaje = error.status === 404
-            ? (typeof error.data === 'string' && error.data) || "La página que buscas no existe."
+            ? (!error.internal && typeof error.data === 'string' && error.data) || "La página que buscas no existe."
             : (typeof error.data === 'string' && error.data) || error.statusText || mensaje
     } else if (error instanceof Response) {
         estado = error.status

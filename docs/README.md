@@ -196,7 +196,6 @@ comparaciones.
 
 - La web es estática: los datos vienen de la API de razas y los favoritos y el modo oscuro se guardan en el
   navegador (`localStorage`), sin registro ni servidor propio.
-- El formulario de contacto se envía con **Netlify Forms**.
 
 ---
 

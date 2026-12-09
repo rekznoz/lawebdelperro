@@ -5,6 +5,7 @@ import {useFavoritos} from "../context/FavoritosC.jsx"
 import Bloque from "../components/Bloque.jsx"
 import {Loading} from "../components/Loading.jsx"
 import Filtro from "../components/Filtro.jsx"
+import Buscador from "../components/Buscador.jsx"
 import Paginacion from "../components/Paginacion.jsx"
 import {FILTRO_DEFECTO, useListaPaginada} from "../hooks/UseListaPaginada.jsx"
 import '../css/favoritos.css'
@@ -50,16 +51,20 @@ export default function Favoritos() {
         <>
             {/* El filtro depende del total de favoritos, no del resultado filtrado, para poder limpiarlo siempre */}
             {razasFavoritas.length > OBJETOS_POR_PAGINA && (
-                <Filtro grupos={lista.grupos} filtro={lista.filtro} setFiltro={lista.setFiltro}
-                        filtroDefault={FILTRO_DEFECTO}/>
+                <Filtro grupos={lista.grupos} opciones={lista.opciones} filtro={lista.filtro} setFiltro={lista.setFiltro}
+                        resultados={lista.razasFiltradas.length} filtroDefault={FILTRO_DEFECTO}/>
             )}
             <div id='area1'>
                 <h1>Mis favoritos</h1>
             </div>
             <div id='area2'>
-                {lista.razasFiltradas.length === 0
-                    ? <p role="status">Ningún favorito coincide con los filtros.</p>
-                    : <Bloque mapaElementos={lista.razasActuales}/>}
+                <div className="contenedor-lista">
+                    <Buscador filtro={lista.filtro} setFiltro={lista.setFiltro}
+                              resultados={lista.razasFiltradas.length} total={razasFavoritas.length}/>
+                    {lista.razasFiltradas.length === 0
+                        ? <p role="status">Ningún favorito coincide con los filtros.</p>
+                        : <Bloque mapaElementos={lista.razasActuales}/>}
+                </div>
             </div>
             <div id='area3'>
                 {lista.totalPaginas > 1 && (

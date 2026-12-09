@@ -3,7 +3,7 @@ import '../css/inicio.css'
 import Carrusel from "../components/Carrusel.jsx"
 
 import BloqueCaracteristicas from "../components/BloqueCaracteristicas.jsx"
-import BloqueDesarrolladores from "../components/BloqueDesarrolladores.jsx"
+import RazaDelDia, {elegirRazaDelDia} from "../components/RazaDelDia.jsx"
 import {useMemo} from "react"
 import {useRazaContext} from "../context/RazasC.jsx"
 import {Loading} from "../components/Loading.jsx"
@@ -13,12 +13,6 @@ import responsivo from '../assets/inicio/responsivo.png'
 import test from '../assets/navbar/personalidad.png'
 import favoritos from '../assets/inicio/favorito.png'
 
-import cristian from '../assets/desarrolladores/cristian.png'
-import gustavo from '../assets/desarrolladores/gustavo.png'
-import rafael from '../assets/desarrolladores/rafael.png'
-import serafin from '../assets/desarrolladores/serafin.png'
-import sergio from '../assets/desarrolladores/sergio.png'
-import ana from '../assets/desarrolladores/ana.png'
 
 const listaCaracteristicas = [
     {
@@ -47,45 +41,6 @@ const listaCaracteristicas = [
     }
 ]
 
-const listaDesarrolladores = [
-    {
-        nombre: 'Rafael',
-        imagen: rafael,
-        descripcion: 'Hizo el frontend de la aplicacion y el diseño de la misma',
-        color: "azul"
-    },
-    {
-        nombre: 'Gustavo',
-        imagen: gustavo,
-        descripcion: 'Jugó todo el dia Age of Empires y EA Sports FC, pero aportó en cuestion de diseño',
-        color: "rojo"
-    },
-    {
-        nombre: 'Cristian',
-        imagen: cristian,
-        descripcion: 'Es el mas trabajador del equipo y el que mas aporta en cuestion de esfuerzo',
-        color: "verde"
-    },
-    {
-        nombre: 'Sergio',
-        imagen: sergio,
-        descripcion: 'No paró de molestar con sus ruidos y quejas continuas',
-        color: "naranja"
-    },
-    {
-        nombre: 'Serafin',
-        imagen: serafin,
-        descripcion: 'Molesto al equipo con sus chistes malos y su falta de sueño',
-        color: "amarillo"
-    },
-    {
-        nombre: 'Ana',
-        imagen: ana,
-        descripcion: 'Es la que mas aporta en cuestion de organizacion y logistica',
-        color: "morado"
-    }
-]
-
 /**
  * Componente de la página de inicio
  * @returns {JSX.Element} Componente
@@ -105,6 +60,8 @@ export default function Inicio() {
         }
         return copia.slice(0, 12).map(raza => ({src: raza.images.small.outdoors, alt: raza.general.name}))
     }, [razas])
+
+    const razaDelDia = useMemo(() => elegirRazaDelDia(razas), [razas])
 
     if (loading) {
         return <Loading/>
@@ -129,8 +86,8 @@ export default function Inicio() {
                 <BloqueCaracteristicas listaCaracteristicas={listaCaracteristicas}/>
             </div>
             <div id='area3'>
-                {/* Seccion de Desarrolladores */}
-                <BloqueDesarrolladores listaDesarrolladores={listaDesarrolladores}/>
+                {/* Seccion de la raza del día */}
+                <RazaDelDia raza={razaDelDia}/>
             </div>
         </>
     )

@@ -4,7 +4,6 @@ import {useEffect, useState} from "react"
 import inicio from '../assets/navbar/inicio.png'
 import razas from '../assets/navbar/razas.png'
 import personalidad from '../assets/navbar/personalidad.png'
-import contacto from '../assets/navbar/contacto.png'
 import claro from '../assets/navbar/claro.png'
 import oscuro from '../assets/navbar/oscuro.png'
 import fav from '../assets/fav.png'
@@ -17,7 +16,6 @@ const navItems = [
     {to: "/razas", img: razas, texto: "Razas", label: "Explorar razas de perros"},
     {to: "/test", img: personalidad, texto: "Test", label: "Hacer el test de personalidad"},
     {to: "/favoritos", img: fav, texto: "Favoritos", label: "Ver mis razas favoritas"},
-    {to: "/contacto", img: contacto, texto: "Contacto", label: "Ir a la página de contacto"},
 ]
 
 /**

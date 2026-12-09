@@ -46,7 +46,7 @@ export default function Bloque({mapaElementos}) {
                                     aria-pressed={favorito}
                                     aria-label={`${favorito ? 'Quitar' : 'Añadir'} ${raza.general.name} ${favorito ? 'de' : 'a'} favoritos`}
                                 >
-                                    <img src={favorito ? fav : rfav} alt="" className="favorite-icon"/>
+                                    <img src={favorito ? fav : rfav} alt="" className={`favorite-icon ${favorito ? "" : "favorite-icon--vacio"}`}/>
                                 </button>
                                 <h2>{raza.general.name}</h2>
                             </div>

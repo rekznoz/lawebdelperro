@@ -17,8 +17,14 @@ export default function Caracteristica({titulo, icon, descripcion, delay}) {
         const elemento = ref.current
         if (!elemento) return
         const observer = new IntersectionObserver(
-            ([entry]) => setIsVisible(entry.isIntersecting),
-            {threshold: 0.5}
+            ([entry]) => {
+                // Aparece una sola vez y se queda visible
+                if (entry.isIntersecting) {
+                    setIsVisible(true)
+                    observer.disconnect()
+                }
+            },
+            {threshold: 0.3}
         )
         observer.observe(elemento)
         return () => observer.disconnect()

@@ -1,4 +1,5 @@
 @import url('reset.css');
+@import url('fuentes.css');
 @import url('variables.css');
 @import url('contenedor.css');
 @import url('navbar.css');
@@ -7,3 +8,4 @@
 @import url('animaciones.css');
 @import url('error.css');
 @import url('notificaciones.css');
+@import url('mejoras.css');

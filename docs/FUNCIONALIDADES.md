@@ -24,9 +24,10 @@ https://github.com/user-attachments/assets/b37f6b90-efd3-4077-9fbb-ac6a199f1f3d
 
 https://github.com/user-attachments/assets/234c2fab-9a30-4a0c-a049-a0ff8794c8a6
 
-### **👥 Presentación de Desarrolladores**
+### **⭐ Raza del día**
 
-https://github.com/user-attachments/assets/bcf8f59f-67c7-4726-89c9-1466651ace45
+Cada día se destaca una raza distinta (la misma para todos los visitantes durante ese día), con su foto, grupo,
+rasgos de personalidad, medidas, algunas puntuaciones, un enlace a su ficha y un botón para añadirla a favoritos.
 
 ## **🐾 Razas**
 
@@ -38,7 +39,10 @@ https://github.com/user-attachments/assets/bcf8f59f-67c7-4726-89c9-1466651ace45
   Los usuarios pueden buscar y navegar por razas específicas.
 - **Paginacion**: Para manejar eficientemente un gran volumen de datos, se han implementado paginaciones que organizan
   los registros de manera ordenada y visualmente atractiva.
-- **Filtros**: Los usuarios pueden filtrar las razas por grupo y popularidad entre otros.
+- **Buscador**: Caja de búsqueda por nombre siempre visible encima de la lista, con el número de resultados.
+- **Filtros**: Panel lateral con grupo, tamaño, energía, largo, tipo y textura del pelo, rasgo de personalidad,
+  características (ideal con niños, ladra poco, suelta poco pelo, fácil de entrenar, etc.), popularidad mínima,
+  altura, peso y esperanza de vida máximas, y orden (nombre, popularidad o tamaño).
 
 ### **🐾 Filtro de Razas**
 
@@ -77,23 +81,6 @@ https://github.com/user-attachments/assets/b2865bdb-7b26-4863-89de-ea50ccdd3e36
 ### **🧠 Test de Personalidad**
 
 https://github.com/user-attachments/assets/a3b0b080-4f09-4190-8113-a6406e11af38
-
-## **📚 Formulario de Contacto**
-
-### **📝 Descripción:**
-
-- **Página**: `Contacto`
-- **Descripción**: Formulario de contacto para enviar consultas y comentarios.
-- **Validación**: Se implementa una validación de formularios para garantizar la integridad de los datos ingresados por
-  los usuarios.
-- **Envío de Mensajes**: Los usuarios pueden enviar mensajes a través del formulario de contacto.
-- **Errores Visuales**: En caso de datos incorrectos, se muestran errores visuales para indicar al usuario los campos
-  que requieren corrección.
-- **Notificación de Envío**: Se muestra una notificación al usuario cuando el mensaje se envía correctamente.
-
-### **📩 Formulario de Contacto**
-
-https://github.com/user-attachments/assets/7997c59a-0191-4f4b-ad33-3a1a9dd8a0ec
 
 ## **⭐ Favoritos**
 

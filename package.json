@@ -10,12 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "formik": "^2.4.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^7.18.7",
-    "sweetalert2": "^11.26.26",
-    "yup": "^1.4.0"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.13.0",

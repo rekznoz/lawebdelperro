@@ -1,0 +1,765 @@
+/*
+    Mejoras visuales generales.
+    Mantienen la identidad de la web: el azul de la cabecera (rgb 47,140,186),
+    los iconos, la tipografía Arial y el modo oscuro.
+ */
+
+:root {
+    --color-marca: rgb(47, 140, 186);
+    --color-marca-oscuro: #1f6f96;
+    --color-acento: #ffbf47;
+    --radio: 14px;
+    --sombra-suave: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --sombra-elevada: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.dark-mode {
+    --sombra-suave: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --sombra-elevada: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Base ---------- */
+
+body {
+    line-height: 1.5;
+    background-color: var(--fondo-principal);
+    color: var(--color-texto);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--color-marca);
+    color: #fff;
+}
+
+/* ---------- Títulos de página y de sección ---------- */
+
+body #area1 h1,
+body .seccion-caracteristicas h2,
+body .raza-del-dia > h2 {
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    font-weight: bold;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--color-texto);
+}
+
+body #area1 h1::after,
+body .seccion-caracteristicas h2::after,
+body .raza-del-dia > h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 5px;
+    margin: 14px auto 0;
+    border-radius: 5px;
+    background: var(--color-marca);
+}
+
+/* ---------- Cabecera ---------- */
+
+body .header .contenedorHeader .titulo {
+    letter-spacing: 0.01em;
+}
+
+body .header .navbar img {
+    transition: transform 0.2s ease;
+}
+
+body .header .navbar a:hover img,
+body .header .navbar .boton-icono:hover img {
+    transform: translateY(-3px) scale(1.08);
+}
+
+/* ---------- Pie de página: el texto queda sobre el azul y se lee mejor ---------- */
+
+body .footer {
+    background: linear-gradient(180deg, var(--fondo-principal) 0%, var(--color-marca) 55%);
+    padding-top: 40px;
+}
+
+body .footer p {
+    font-weight: normal;
+    font-size: 1em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+body .footer p:first-child {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+body .footer a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body .footer a:hover {
+    color: var(--color-acento);
+}
+
+/* ---------- Tarjetas de razas ---------- */
+
+body .contenedorRazas .cartaRazas {
+    border: none;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body .contenedorRazas .cartaRazas:hover,
+body .contenedorRazas .cartaRazas:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-elevada);
+}
+
+body .cartaRazas .header-container {
+    gap: 8px;
+    padding: 10px 12px;
+    min-height: 56px;
+}
+
+body .cartaRazas h2 {
+    flex: 1;
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.25;
+}
+
+body .cartaRazas .image-container {
+    border-radius: 0;
+}
+
+body .cartaRazas .image-container a {
+    display: block;
+    width: 100%;
+}
+
+body .cartaRazas .imagenPerroRazas {
+    display: block;
+}
+
+body .cartaRazas .descripcion {
+    width: 85%;
+    line-height: 1.4;
+}
+
+/* La estrella vacía es negra: en modo oscuro se aclara */
+body.dark-mode .favorite-icon--vacio {
+    filter: invert(1);
+}
+
+body #area2 > p[role="status"] {
+    font-size: 1.2rem;
+    color: var(--color-texto);
+}
+
+/* ---------- Paginación ---------- */
+
+body .paginacion button {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 50px;
+}
+
+body .paginacion button:disabled {
+    background: var(--fondo-formulario);
+    color: var(--color-texto);
+    opacity: 0.35;
+}
+
+body .paginacion button.activo {
+    background: var(--color-marca);
+    border-color: var(--color-marca);
+}
+
+/* ---------- Inicio ---------- */
+
+body .carrusel {
+    border-radius: var(--radio);
+}
+
+body .carrusel .boton_carrusel {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+
+body .contenedor-caracteristicas {
+    gap: 24px;
+    padding: 40px 20px 0;
+    flex-wrap: wrap;
+}
+
+body .caracteristica {
+    flex: 1 1 200px;
+    max-width: 260px;
+    padding: 24px 16px;
+    border-radius: var(--radio);
+    background: var(--fondo-formulario);
+    box-shadow: var(--sombra-suave);
+}
+
+body .caracteristica p {
+    width: 100%;
+    padding-top: 6px;
+}
+
+body .icon {
+    box-shadow: 0 6px 16px rgba(47, 140, 186, 0.35);
+}
+
+body .contenedor-desarolladores {
+    gap: 16px;
+}
+
+body .contenedor-desarolladores .carta {
+    border-radius: var(--radio);
+    padding-bottom: 10px;
+}
+
+body .contenedor-desarolladores:hover > .carta:not(:hover) {
+    filter: blur(3px);
+    transform: scale(0.97);
+}
+
+body .contenedor-desarolladores .carta:hover {
+    transform: scale(1.04);
+}
+
+/* ---------- Ficha de raza ---------- */
+
+body .carta-texto-raza {
+    border: none;
+    border-radius: var(--radio);
+    padding: 28px;
+}
+
+body .carta-texto-raza h1 {
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+body .carta-texto-raza h1::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 5px;
+    margin: 14px auto 0;
+    border-radius: 5px;
+    background: var(--color-marca);
+}
+
+body .carta-texto-raza .subtitulo-raza {
+    background: none;
+    box-shadow: none;
+    text-align: center;
+    font-size: 1.2em;
+    font-style: italic;
+    padding: 4px 0 8px;
+    margin: 0 auto 10px;
+    max-width: 60ch;
+}
+
+body .carta-texto-raza p:not(.subtitulo-raza) {
+    text-align: left;
+    line-height: 1.7;
+    padding: 20px 24px;
+}
+
+body .seccion-raza {
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body .seccion-raza:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-elevada);
+}
+
+body .seccion-raza h3 {
+    border-bottom: 3px solid var(--color-marca);
+}
+
+body .seccion-raza p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+}
+
+body .seccion-raza p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+body .negrita-raza {
+    font-weight: normal;
+    opacity: 0.85;
+}
+
+body .puntuacion {
+    display: inline-flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+body .punto {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(127, 127, 127, 0.3);
+}
+
+body .punto--lleno {
+    background: var(--color-marca);
+}
+
+body.dark-mode .punto--lleno {
+    background: #5fb6e0;
+}
+
+body .seccion-galeria {
+    border-radius: var(--radio);
+}
+
+body .galeria-raza img.muestra {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+/* ---------- Test de personalidad ---------- */
+
+body .test-titulo {
+    text-shadow: none;
+}
+
+body p.test-titulo {
+    font-size: 1.4rem;
+    margin-top: 6px;
+    opacity: 0.9;
+}
+
+body .contenedor-test {
+    width: min(720px, 100%);
+}
+
+body .pregunta {
+    border: none;
+    border-left: 6px solid var(--color-marca);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-suave);
+    padding: 18px 20px;
+}
+
+body .texto-pregunta {
+    float: left;
+    width: 100%;
+    margin-bottom: 12px;
+    font-size: 1.15rem;
+}
+
+body .texto-pregunta + * {
+    clear: both;
+}
+
+body .respueta {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+body .respueta:hover {
+    background-color: rgba(47, 140, 186, 0.12);
+}
+
+body .respueta:has(input:checked) {
+    background-color: rgba(47, 140, 186, 0.22);
+    font-weight: bold;
+}
+
+body .entrada-respuesta {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+body .boton-envio-test {
+    border-radius: 50px;
+    padding: 14px 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background-color: var(--color-marca);
+}
+
+body .boton-envio-test:hover:not(:disabled) {
+    background-color: var(--color-marca-oscuro);
+}
+
+body .contenedor-resultado-test {
+    border: none;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-elevada);
+    text-align: center;
+}
+
+/* ---------- Accesibilidad: menos movimiento si el sistema lo pide ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    body .caracteristica,
+    body .contenedor-desarolladores .carta {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 600px) {
+    body #area1,
+    body #area2,
+    body #area3 {
+        padding: 16px 12px;
+    }
+
+    body .carta-texto-raza {
+        padding: 18px 14px;
+    }
+
+    body .seccion-raza p {
+        font-size: 0.9em;
+    }
+
+    body .pregunta {
+        padding: 14px;
+    }
+}
+
+/* ---------- Buscador y filtros ---------- */
+
+body .contenedor-lista {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+body .buscador {
+    width: min(560px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+body .buscador-entrada {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 22px;
+    font-size: 1.05rem;
+    border-radius: 50px;
+    border: 2px solid var(--color-marca);
+    background: var(--fondo-formulario);
+    color: var(--color-texto);
+    box-shadow: var(--sombra-suave);
+}
+
+body .buscador-entrada::placeholder {
+    color: var(--color-texto);
+    opacity: 0.55;
+}
+
+body .buscador-resultados {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    color: var(--color-texto);
+}
+
+body .contenedorFiltro .cuadroFiltro {
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 40px;
+    box-sizing: border-box;
+}
+
+body .contenedorFiltro .filtro-resultados {
+    padding: 0 0 6px;
+    font-weight: bold;
+    color: var(--color-acento);
+}
+
+body .contenedorFiltro .entradaFiltro {
+    border-radius: 8px;
+    border: none;
+}
+
+body .filtro-casillas {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+body .filtro-casillas legend {
+    color: white;
+    padding: 0 6px;
+}
+
+body .contenedorFiltro .filtros .filtro-casilla {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    cursor: pointer;
+}
+
+body .filtro-casilla input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-marca);
+    flex-shrink: 0;
+}
+
+body .contenedorFiltro:not(.open) .cuadroFiltro {
+    visibility: hidden;
+    transition: visibility 0s 0.5s;
+}
+
+/* ---------- Raza del día (inicio) ---------- */
+
+body .raza-del-dia {
+    width: min(1000px, 92%);
+    margin: 50px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+body .raza-del-dia-tarjeta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    width: 100%;
+    border-radius: var(--radio, 14px);
+    overflow: hidden;
+    background: var(--fondo-principal, #fff);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-top: 5px solid var(--color-marca);
+}
+
+body .raza-del-dia-foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+body .raza-del-dia-foto:hover img {
+    transform: scale(1.04);
+}
+
+body .raza-del-dia-info {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--color-texto);
+}
+
+body .raza-del-dia-grupo {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--color-marca);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+body .raza-del-dia-info h3 {
+    font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+    font-weight: bold;
+}
+
+body .raza-del-dia-rasgos {
+    opacity: 0.8;
+}
+
+body .raza-del-dia-datos {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+body .raza-del-dia-datos li {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 6px;
+    border-radius: 10px;
+    background: rgba(47, 140, 186, 0.1);
+}
+
+body .raza-del-dia-datos strong {
+    font-size: 1.15rem;
+}
+
+body .raza-del-dia-datos span {
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+body .raza-del-dia-puntos {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+}
+
+body .raza-del-dia-puntos div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+body .raza-del-dia-puntos dd {
+    margin: 0;
+}
+
+body .raza-del-dia-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+body .raza-del-dia-boton,
+body .raza-del-dia-favorito {
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+body .raza-del-dia-boton {
+    background: var(--color-marca);
+    color: #fff;
+    border: 2px solid var(--color-marca);
+}
+
+body .raza-del-dia-boton:hover {
+    background: var(--color-marca-oscuro);
+    transform: translateY(-2px);
+}
+
+body .raza-del-dia-favorito {
+    background: transparent;
+    color: var(--color-texto);
+    border: 2px solid var(--color-acento);
+}
+
+body .raza-del-dia-favorito[aria-pressed="true"] {
+    background: var(--color-acento);
+    color: #000;
+}
+
+body .raza-del-dia-nota {
+    text-align: center;
+    color: var(--color-texto);
+    opacity: 0.85;
+}
+
+body .raza-del-dia-nota a {
+    color: var(--color-marca);
+    font-weight: bold;
+}
+
+body.dark-mode .raza-del-dia-tarjeta {
+    background: #1e2a33;
+}
+
+body.dark-mode .raza-del-dia-nota a {
+    color: #5fb6e0;
+}
+
+@media screen and (max-width: 768px) {
+    body .raza-del-dia-tarjeta {
+        grid-template-columns: 1fr;
+    }
+
+    body .raza-del-dia-foto img {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+
+    body .raza-del-dia-info {
+        padding: 22px;
+    }
+}
+
+/* ---------- Tipografía ---------- */
+
+body,
+body button,
+body input,
+body select,
+body textarea,
+body .carta-texto-raza,
+body .pagina-error {
+    font-family: var(--fuente-texto);
+}
+
+body .header .contenedorHeader .titulo,
+body #area1 h1,
+body .seccion-caracteristicas h2,
+body .raza-del-dia > h2,
+body .raza-del-dia-info h3,
+body .contenedorFiltro h2,
+body h1 {
+    font-family: var(--fuente-titulos);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}

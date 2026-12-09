@@ -6,7 +6,6 @@ import {Inicio} from "./inicio.jsx"
 import {Personalidad} from "./personalidad.jsx"
 import {ListaRazas} from "./listaRazas.jsx"
 import {Raza} from "./raza.jsx"
-import {Contacto} from "./contacto.jsx"
 import {Favoritos} from "./favoritos.jsx"
 import {Error} from "./error.jsx"
 
@@ -34,7 +33,6 @@ export const router = createBrowserRouter([
         children: [
             {index: true, element: conCarga(<Inicio/>)},
             {path: 'test', element: conCarga(<Personalidad/>)},
-            {path: 'contacto', element: conCarga(<Contacto/>)},
             {path: 'razas', element: conCarga(<ListaRazas/>)},
             {path: 'razas/:id', element: conCarga(<Raza/>), loader: GetDataRaza},
             {path: 'favoritos', element: conCarga(<Favoritos/>)},
