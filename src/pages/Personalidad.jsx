@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from "react"
 import {Link} from "react-router-dom"
 import {useRazaContext} from "../context/RazasC.jsx"
+import {useMetaPagina} from "../hooks/UseMetaPagina.jsx"
 import {Loading} from "../components/Loading.jsx"
 import {useFavoritos} from "../context/FavoritosC.jsx"
 import {GRUPOS, PERSONALIDAD, traducir} from "../utils/traducciones.js"
@@ -152,6 +153,7 @@ const LETRAS = ['A', 'B', 'C', 'D']
 export default function Personalidad() {
 
     const {razas, loading, error} = useRazaContext()
+    useMetaPagina('Test: ¿qué raza de perro eres?', 'Responde 10 preguntas y descubre qué raza de perro encaja mejor contigo.')
     const {esFavorito, alternarFavorito} = useFavoritos()
     // fase: 'inicio' | 'preguntas' | 'resultado'
     const [fase, setFase] = useState('inicio')

@@ -7,6 +7,7 @@ import Bloque from "../components/Bloque.jsx"
 import SinResultados from "../components/SinResultados.jsx"
 import {useSubirAlCambiarPagina} from "../hooks/UseSubirAlCambiarPagina.jsx"
 import {useRazaContext} from "../context/RazasC.jsx"
+import {useMetaPagina} from "../hooks/UseMetaPagina.jsx"
 import {Loading} from "../components/Loading.jsx"
 import {FILTRO_DEFECTO, useListaPaginada} from "../hooks/UseListaPaginada.jsx"
 
@@ -21,6 +22,7 @@ const OBJETOS_POR_PAGINA = 12
 export default function ListaRazas() {
 
     const {razas, loading, error} = useRazaContext()
+    useMetaPagina('Razas de perro', 'Lista de 209 razas de perro con buscador y filtros por tamaño, energía, pelo, carácter y cuidados.')
     // Desde el inicio se puede llegar con ?nombre=... o ?grupo=...
     const [parametros] = useSearchParams()
     const lista = useListaPaginada(razas, OBJETOS_POR_PAGINA, {

@@ -1,4 +1,4 @@
-import {useEffect, useMemo} from "react"
+import {useMemo} from "react"
 import {Link, useLoaderData} from "react-router-dom"
 import '../css/raza.css'
 import Galeria from "../components/Galeria.jsx"
@@ -6,6 +6,7 @@ import Medidor from "../components/Medidor.jsx"
 import Puntuacion from "../components/Puntuacion.jsx"
 import Bloque from "../components/Bloque.jsx"
 import {useRazaContext} from "../context/RazasC.jsx"
+import {useMetaPagina} from "../hooks/UseMetaPagina.jsx"
 import {useFavoritos} from "../context/FavoritosC.jsx"
 import {librasAKg, pulgadasACm} from "../utils/unidades.js"
 import {ESTILOS_PELO, GRUPOS, PERSONALIDAD, TEXTURAS_PELO, traducir} from "../utils/traducciones.js"
@@ -86,12 +87,7 @@ export default function Raza() {
         }
     }, [razas, raza])
 
-    useEffect(() => {
-        document.title = `${nombre} | La Web del Perro`
-        return () => {
-            document.title = 'La Web del Perro'
-        }
-    }, [nombre])
+    useMetaPagina(nombre, `${nombre}: ${traducir(GRUPOS, raza.general.group).toLowerCase()}, ${pulgadasACm(raza.general.height)} cm, ${librasAKg(raza.general.weight)} kg y ${raza.general.lifespan} años de vida. Carácter, cuidados y fotos en La Web del Perro.`)
 
     return (
         <article className="ficha">

@@ -1,6 +1,7 @@
 import {useCallback, useMemo, useState} from "react"
 import {Link} from "react-router-dom"
 import {useRazaContext} from "../context/RazasC.jsx"
+import {useMetaPagina} from "../hooks/UseMetaPagina.jsx"
 import {useFavoritos} from "../context/FavoritosC.jsx"
 import Bloque from "../components/Bloque.jsx"
 import {Loading} from "../components/Loading.jsx"
@@ -22,6 +23,7 @@ const OBJETOS_POR_PAGINA = 12
 export default function Favoritos() {
 
     const {razas, loading, error} = useRazaContext()
+    useMetaPagina('Mis favoritos', 'Las razas de perro que has guardado como favoritas en este navegador.')
     const {favoritos} = useFavoritos()
 
     const razasFavoritas = useMemo(
