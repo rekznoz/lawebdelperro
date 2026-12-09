@@ -13,8 +13,6 @@ adecuada.
 
 ## Enlaces internos
 
-### [📚 Documentación General](./main)
-
 ### [⚙️ Mini-Guía de Instalación](INSTALACION.md)
 
 ### [✨ Funcionalidades Desarrolladas](FUNCIONALIDADES.md)
@@ -22,8 +20,6 @@ adecuada.
 ### [🛠️ Documento de Desarrollo](DESARROLLO.md)
 
 ### [🔗 Documento de Integración](INTEGRACION.md)
-
-### [📊 Documento de Reflexion](REFLEXION.md)
 
 ---
 
@@ -153,22 +149,20 @@ características principales de la raza.
     - 📸 **Imágenes de estudio**: Fotos detalladas para ver las características físicas del perro.
 
 
-- Permitir a los usuarios **alternar entre versiones pequeñas y grandes** de las imágenes:
-    - 🔍 **Vista previa**: Imágenes pequeñas para navegación rápida.
-    - 📅 **Detalles completos**: Imágenes grandes para una vista más clara.
+- Las fotos se ven en cuadrícula y se **amplían al pulsarlas**.
 
 **Objetivo:** Facilitar la visualización detallada y variada de cada raza para que los usuarios puedan evaluar su
 aspecto y personalidad.
 
-### 3. 🔍 **Filtro y Comparador de Razas**
+### 3. 🔍 **Buscador y Filtros de Razas**
 
-- Herramienta para **filtrar y comparar razas** basándose en diversas características:
+- Buscador por nombre y panel para **filtrar razas** basándose en diversas características:
     - 📏 **Características físicas**: Tamaño, peso, altura.
     - 🧠 **Comportamiento**: Nivel de energía, inteligencia, temperamento.
     - 🩺 **Cuidados necesarios**: Requisitos de salud, cepillado, necesidades de ejercicio.
 
-**Objetivo:** Ayudar a los usuarios a encontrar la raza que mejor se adapta a sus necesidades o a comparar diferentes
-opciones antes de tomar una decisión.
+**Objetivo:** Ayudar a los usuarios a encontrar la raza que mejor se adapta a sus necesidades antes de tomar una
+decisión.
 
 ### 4. 📝 **Recomendaciones de Cuidado, Entrenamiento y Adaptabilidad**
 
@@ -192,7 +186,12 @@ características de la raza y las circunstancias del propietario.
 **Objetivo:** Permitir a los usuarios marcar y organizar las razas que les interesan para futuras consultas y
 comparaciones.
 
-### 6. 💾 **Sin cuentas ni base de datos**
+### 6. 🎯 **Test de Personalidad**
+
+- Diez preguntas, una cada vez, que recomiendan la raza que mejor encaja contigo con su **% de afinidad** y otras tres
+  alternativas.
+
+### 7. 💾 **Sin cuentas ni base de datos**
 
 - La web es estática: los datos vienen de la API de razas y los favoritos y el modo oscuro se guardan en el
   navegador (`localStorage`), sin registro ni servidor propio.
@@ -203,8 +202,9 @@ comparaciones.
 
 ### 🌐 **Frontend**
 
-- **[React](https://es.react.dev/):** Ideal para crear interfaces dinámicas y reutilizables.
-- **[Vite](https://es.vitejs.dev/):** Proporciona un entorno de desarrollo rápido y eficiente.
+- **[React 18](https://es.react.dev/):** Ideal para crear interfaces dinámicas y reutilizables.
+- **[React Router 7](https://reactrouter.com/):** Rutas, carga de datos y páginas bajo demanda.
+- **[Vite 8](https://es.vitejs.dev/):** Proporciona un entorno de desarrollo rápido y eficiente.
 - **[JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript):** Para la lógica del sitio, manejo de funciones
   y promesas.
 - **[CSS Modular](https://developer.mozilla.org/es/docs/Web/CSS):** Para un diseño limpio y reutilizable.
@@ -212,8 +212,8 @@ comparaciones.
 
 ### 📚 **Información**
 
-- **[IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API):** Almacenamiento de datos estructurados
-  en el navegador.
+- **[localStorage](https://developer.mozilla.org/es/docs/Web/API/Window/localStorage):** Guarda los favoritos y el tema
+  (claro u oscuro) en el navegador.
 - **[Fetch API](https://developer.mozilla.org/es/docs/Web/API/Fetch_API):** Para obtener datos de la API de forma
   asíncrona.
 - **API:** Datos obtenidos de [Open Dog Registry](https://open-dog-registry.web.app/).

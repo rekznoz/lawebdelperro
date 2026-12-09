@@ -5,138 +5,74 @@
 ## 📁 Estructura de Carpetas
 
 ```
-public/          // Archivos estáticos del proyecto
-src/             // Código fuente del proyecto
-├── assets/      // Archivos estáticos personalizados (imágenes, fuentes, etc.)
-├── components/  // Componentes reutilizables de la aplicación
-├── css/         // Estilos de la aplicación
-├── layouts/     // Diseños principales para la estructura de la aplicación
-├── pages/       // Páginas principales de la aplicación
-└── router/      // Configuración y manejo de rutas
+public/              // Archivos que se sirven tal cual (logo, imagen para redes, robots.txt)
+src/
+├── assets/          // Imágenes, iconos y fuentes (Nunito y Fredoka, autoalojadas)
+├── components/      // Componentes reutilizables (tarjetas, filtros, galería, medidores...)
+├── context/         // Estado compartido: razas de la API y favoritos
+├── css/             // Estilos; mejoras.css y fuentes.css son globales, el resto por página
+├── hooks/           // Carga de datos, filtrado y paginación, título de cada página...
+├── layouts/         // Estructura común: cabecera, contenido y pie
+├── pages/           // Páginas: Inicio, ListaRazas, Raza, Personalidad, Favoritos y Error
+├── router/          // Rutas con createBrowserRouter
+└── utils/           // Traducciones de la API, conversión de unidades y configuración de filtros
 ```
 
 ---
 
-## 🚀 Configuración de Rutas en React
+## 🚀 Rutas
 
-Se utiliza **`createBrowserRouter`** para gestionar las rutas y definir la estructura de navegación de la aplicación.
+Se utiliza **`createBrowserRouter`** (React Router 7). Todas las páginas se cargan bajo demanda (`lazy` + `Suspense`)
+dentro del layout `Principal`, que además vuelve arriba al cambiar de página (`ScrollRestoration`).
 
-### 🌐 Rutas Principales
-
-#### `/` (Raíz)
-
-- **Página Principal**: `Principal`
-- **Fallback de Suspense**: `Loading`
-- **Página para Errores**: `Error`
-
----
-
-### 🔗 Subrutas
-
-1. **`index` (Inicio)**
-    - **Página**: `Inicio`
-    - **Descripción**: Página principal.
-
-2. **`/razas`**
-    - **Página**: `ListaRazas`
-    - **Descripción**: Lista de razas disponibles.
-
-3. **`/razas/:id`**
-    - **Página**: `Raza`
-    - **Descripción**: Detalles de una raza específica.  
-      **Nota**: `:id` representa el identificador único de la raza.
-
-4. **`/nosotros`**
-    - **Página**: `Personalidad`
-    - **Descripción**: Información sobre el equipo detrás del proyecto.
-
-5. **`/contacto`**
-    - **Página**: `Contacto`
-    - **Descripción**: Formulario para que los usuarios puedan contactar al equipo.
+| Ruta          | Página         | Descripción                                                                  |
+|---------------|----------------|------------------------------------------------------------------------------|
+| `/`           | `Inicio`       | Portada con buscador, accesos, raza del día y razas por grupo.               |
+| `/razas`      | `ListaRazas`   | Lista con buscador, atajos, panel de filtros y paginación. Admite `?nombre=` y `?grupo=`. |
+| `/razas/:id`  | `Raza`         | Ficha de una raza. Su `loader` (`GetDataRaza`) da error 404 si no existe.    |
+| `/test`       | `Personalidad` | Test de 10 preguntas que recomienda una raza con su % de afinidad.           |
+| `/favoritos`  | `Favoritos`    | Razas guardadas en este navegador.                                           |
+| cualquier otra| `Error`        | Página de error en español (404 o fallo de la API).                          |
 
 ---
 
-## ✨ Desarrollo hasta este Punto
+## 🧩 Datos y estado
 
-1. **Estructura del Proyecto**:
-
-2. **Rutas Principales**:
-    - Configuración inicial de navegación usando `createBrowserRouter`.
-
-3. **Páginas Base**:
-    - Estructuras y contenedores para las páginas principales.
-
-4. **Componentes Clave**:
-    - **`Navbar`**: Navegación superior.
-    - **`Footer`**: Pie de página.
-    - **`Loading`**: Indicador visual para la carga de contenido.
-
-5. **Página de Contacto**:
-    - Diseño y funcionalidad para que los usuarios contacten al equipo.
-    - **Validación**: Implementación de validación en los campos del formulario.
-        - Muestra errores visuales en caso de datos incorrectos.
-
-6. **Login y Registro**:
-    - **`Login`**: Modal de inicio de sesión.
-    - **`Registro`**: Modal de creación de cuenta.
-
-7. **Autenticacion con Firebase**:
-    - **`Firebase`**: Configuración y manejo de autenticación.
-    - **`Contexto de Usuario`**: Almacenamiento de datos de usuario autenticado.
-
-8. **Integracion de la API**:
-    - **`API`**: Conexión y obtención de datos de la API.
-    - **`Suspense y Lazy`**: Uso de React Suspense y Lazy para la carga de datos.
-
-9. **Integracion de Lista de Razas**:
-    - **`ListaRazas`**: Componente para mostrar la lista de razas disponibles.
-    - **`Paginacion`**: Implementación de paginación para la lista de razas.
-    - **`Filtro de Razas`**: Barra de búsqueda y filtros varios para las razas.
-
-10. **Visualizacion de Detalles de Raza**:
-    - **`Raza`**: Página para mostrar los detalles de una raza específica.
-    - **`Galeria`**: Componente para mostrar imágenes de la raza.
-
-11. **Manejo de Errores**:
-    - **`Error`**: Página para mostrar errores en la aplicación.
-    - **`Error de busqueda`**: Página para mostrar errores en la búsqueda de razas.
-
-12. **Protección de Rutas**:
-    - **`Proteccion de Rutas`**: Implementación de protección de rutas privadas.
-
-13. **Validacion de Formularios**:
-    - **`Validacion de Formularios`**: Validación de formularios en la página de contacto.
-    - **`Formik y Yup`**: Uso de librerías para simplificar la validación.
-
-14. **Mejoras de Estilo**:
-    - **`Estilos`**: Mejoras en la apariencia y diseño de la aplicación.
-    - **`Animaciones`**: Agregado de animaciones y transiciones.
-    - **`Responsive`**: Ajustes para una mejor visualización en dispositivos móviles.
-    - **`Tema Oscuro`**: Implementación de un tema oscuro para la aplicación.
-
-15. **Perfiles de Usuario**:
-    - **`Perfil de Usuario`**: Página para mostrar y editar la información del usuario.
-    - **`Actualización de Perfil`**: Funcionalidad para actualizar la información del usuario.
-
-16. **Favoritos**:
-    - **`Favoritos`**: Página para mostrar las razas favoritas del usuario.
-    - **`Agregar a Favoritos`**: Funcionalidad para agregar y quitar razas de favoritos.
-
-17. **Perfiles publicos de usuario y favoritos**:
-    - **`Perfiles Publicos`**: Página para mostrar la información de un usuario.
-    - **`Favoritos Publicos`**: Página para mostrar las razas favoritas de un usuario.
-
-18. **Test de personalidad**:
-    - **`Test de Personalidad`**: Página para realizar un test de `personalidad` para saber que raza de perro es la
-      ideal.
-    - **`Resultados del Test`**: Página para mostrar los resultados del test.
-
-19. **Pagina de Inicio**:
-    - **`Pagina de Inicio`**: Página de inicio con información general sobre el proyecto.
-    - **`Animaciones`**: Agregado de animaciones y transiciones.
-
-20. **Carrusel de Imagenes**:
-    - **`Carrusel`**: Componente para mostrar imágenes en un carrusel.
-    - **`Animaciones`**: Agregado de animaciones y transiciones.
+- **API de razas**: `https://v1-3k26ucvzka-uc.a.run.app` (se puede cambiar con `VITE_RAZAS_API_URL` en un `.env`).
+  `GetRazas.jsx` la pide una sola vez por visita y comparte el resultado.
+- **`RazasC`**: contexto con `{razas, loading, error}` para todas las páginas.
+- **`FavoritosC`**: favoritos en `localStorage` (`lawebdelperro:favoritos`), sincronizados entre pestañas.
+- **Tema claro/oscuro**: en `localStorage` (`lawebdelperro:tema`); si no hay preferencia guardada se usa la del sistema.
+- **Filtros**: la lógica está en `hooks/UseListaPaginada.jsx` y los textos y opciones en `utils/filtros.js`.
+- **Traducciones**: los valores en inglés de la API (grupos, rasgos, tipos de pelo) se traducen en
+  `utils/traducciones.js`. Las descripciones largas siguen en inglés porque la API solo las da así.
 
 ---
+
+## 🎨 Estilo
+
+- Identidad: azul `rgb(47, 140, 186)`, acento amarillo `#ffbf47`, Nunito para el texto y Fredoka para los títulos.
+- `css/mejoras.css` contiene los estilos globales (botones, tipografía, puntuaciones). Sus selectores empiezan por
+  `body` para ganar a los estilos de cada página, que se cargan después.
+- Todas las páginas tienen modo oscuro y versión para móvil.
+
+---
+
+## 🔎 SEO y redes
+
+- `index.html` incluye descripción, `canonical` y etiquetas Open Graph y Twitter con la imagen
+  `public/og-imagen.jpg` (1200×630) para la vista previa al compartir.
+- `hooks/UseMetaPagina.jsx` cambia el título y la descripción de cada página (por ejemplo, el nombre de la raza en
+  su ficha).
+
+---
+
+## 🕓 Historia del proyecto
+
+1. Primera versión con React, Vite, Firebase (login, perfiles y favoritos en Firestore) y formulario de contacto.
+2. **2026**: la base de datos de Firebase dejó de funcionar y la web pasó a ser **estática**: se quitaron el login,
+   los perfiles y el contacto, y los favoritos se guardan en el navegador.
+3. Nueva API de razas, buscador y muchos filtros nuevos, fuentes propias y "Raza del día" en lugar de la sección de
+   desarrolladores.
+4. Rediseño completo de todas las páginas (inicio, lista, ficha, test y pie de página).
+5. Actualización a Vite 8 y vista previa para redes sociales.

@@ -2,54 +2,46 @@
 
 ## 📦 **Requisitos**
 
-Para ejecutar este proyecto, necesitarás tener instalado:
-
-- **Node.js**: Entorno de ejecución para JavaScript.
-- **npm**: Gestor de paquetes de Node.js.
-- **Visual Studio Code**: Editor de código fuente o **WebStorm** entre otros.
-- **Navegador Web**: Chrome, Firefox, Safari, etc.
+- **Node.js 20.19 o superior** (o 22.12+), que es lo que pide Vite 8.
+- **npm**, que viene con Node.js.
+- Un editor como **Visual Studio Code** o **WebStorm**.
 
 ## 🚀 **Instalación**
 
-Sigue estos pasos para instalar y configurar el proyecto en tu máquina local:
-
-1. **Clona el Repositorio**:
-
-   Abre tu terminal y ejecuta el siguiente comando:
+1. **Clona el repositorio** y entra en la carpeta:
 
    ```bash
    git clone [enlace del repositorio]
+   cd lawebdelperro
    ```
 
-2. **Accede al Proyecto**:
-
-   Navega a la carpeta del proyecto con el comando:
-
-    ```bash
-    cd lawebdelperro
-    ```
-
-3. **Instala las Dependencias**:
-
-   Ejecuta el siguiente comando para instalar todas las dependencias necesarias:
+2. **Instala las dependencias**:
 
     ```bash
     npm install
     ```
 
-4. **Inicia el Servidor de Desarrollo**:
+   > En Windows, si PowerShell bloquea `npm`, usa `npm.cmd` (por ejemplo `npm.cmd install`).
 
-   Para ejecutar el proyecto en tu navegador, utiliza el comando:
+3. **(Opcional) Cambia la API de razas** copiando `.env.example` a `.env` y editando `VITE_RAZAS_API_URL`.
 
-    ```bash
-    npm start
-    ```
-
-   La aplicación se abrirá automáticamente en tu navegador predeterminado. Si no es así, puedes acceder a ella en la
-   siguiente dirección:
+4. **Inicia el servidor de desarrollo**:
 
     ```bash
-    http://localhost:3000
+    npm run dev
     ```
 
-   puede que el puerto sea diferente, en ese caso se mostrará en la terminal.
+   La web queda en `http://localhost:5173` (si el puerto está ocupado, la terminal muestra otro).
+
+## 🛠️ **Otros comandos**
+
+| Comando           | Qué hace                                                  |
+|-------------------|-----------------------------------------------------------|
+| `npm run build`   | Genera la versión de producción en `dist/`.               |
+| `npm run preview` | Sirve `dist/` en local para probarla antes de publicar.   |
+| `npm run lint`    | Revisa el código con ESLint.                              |
+
+## ☁️ **Publicación**
+
+La web se publica en **Netlify** automáticamente al hacer `git push` a `main`. `netlify.toml` redirige todas las rutas a
+`index.html` para que funcionen al recargar o al abrir un enlace directo.
