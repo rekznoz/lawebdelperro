@@ -106,83 +106,6 @@ body .footer a:hover {
     color: var(--color-acento);
 }
 
-/* ---------- Tarjetas de razas ---------- */
-
-body .contenedorRazas .cartaRazas {
-    border: none;
-    border-radius: var(--radio);
-    box-shadow: var(--sombra-suave);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-body .contenedorRazas .cartaRazas:hover,
-body .contenedorRazas .cartaRazas:focus-within {
-    transform: translateY(-4px);
-    box-shadow: var(--sombra-elevada);
-}
-
-body .cartaRazas .header-container {
-    gap: 8px;
-    padding: 10px 12px;
-    min-height: 56px;
-}
-
-body .cartaRazas h2 {
-    flex: 1;
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: bold;
-    text-align: center;
-    line-height: 1.25;
-}
-
-body .cartaRazas .image-container {
-    border-radius: 0;
-}
-
-body .cartaRazas .image-container a {
-    display: block;
-    width: 100%;
-}
-
-body .cartaRazas .imagenPerroRazas {
-    display: block;
-}
-
-body .cartaRazas .descripcion {
-    width: 85%;
-    line-height: 1.4;
-}
-
-/* La estrella vacía es negra: en modo oscuro se aclara */
-body.dark-mode .favorite-icon--vacio {
-    filter: invert(1);
-}
-
-body #area2 > p[role="status"] {
-    font-size: 1.2rem;
-    color: var(--color-texto);
-}
-
-/* ---------- Paginación ---------- */
-
-body .paginacion button {
-    min-width: 40px;
-    min-height: 40px;
-    border-radius: 50px;
-}
-
-body .paginacion button:disabled {
-    background: var(--fondo-formulario);
-    color: var(--color-texto);
-    opacity: 0.35;
-}
-
-body .paginacion button.activo {
-    background: var(--color-marca);
-    border-color: var(--color-marca);
-}
-
 /* ---------- Inicio ---------- */
 
 body .carrusel {
@@ -219,102 +142,7 @@ body .icon {
     box-shadow: 0 6px 16px rgba(47, 140, 186, 0.35);
 }
 
-body .contenedor-desarolladores {
-    gap: 16px;
-}
-
-body .contenedor-desarolladores .carta {
-    border-radius: var(--radio);
-    padding-bottom: 10px;
-}
-
-body .contenedor-desarolladores:hover > .carta:not(:hover) {
-    filter: blur(3px);
-    transform: scale(0.97);
-}
-
-body .contenedor-desarolladores .carta:hover {
-    transform: scale(1.04);
-}
-
-/* ---------- Ficha de raza ---------- */
-
-body .carta-texto-raza {
-    border: none;
-    border-radius: var(--radio);
-    padding: 28px;
-}
-
-body .carta-texto-raza h1 {
-    background: none;
-    box-shadow: none;
-    padding: 0;
-    font-size: clamp(2rem, 5vw, 3rem);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-}
-
-body .carta-texto-raza h1::after {
-    content: "";
-    display: block;
-    width: 64px;
-    height: 5px;
-    margin: 14px auto 0;
-    border-radius: 5px;
-    background: var(--color-marca);
-}
-
-body .carta-texto-raza .subtitulo-raza {
-    background: none;
-    box-shadow: none;
-    text-align: center;
-    font-size: 1.2em;
-    font-style: italic;
-    padding: 4px 0 8px;
-    margin: 0 auto 10px;
-    max-width: 60ch;
-}
-
-body .carta-texto-raza p:not(.subtitulo-raza) {
-    text-align: left;
-    line-height: 1.7;
-    padding: 20px 24px;
-}
-
-body .seccion-raza {
-    border-radius: var(--radio);
-    box-shadow: var(--sombra-suave);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-body .seccion-raza:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--sombra-elevada);
-}
-
-body .seccion-raza h3 {
-    border-bottom: 3px solid var(--color-marca);
-}
-
-body .seccion-raza p {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(127, 127, 127, 0.18);
-}
-
-body .seccion-raza p:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-}
-
-body .negrita-raza {
-    font-weight: normal;
-    opacity: 0.85;
-}
+/* ---------- Puntuación con puntos ---------- */
 
 body .puntuacion {
     display: inline-flex;
@@ -335,16 +163,6 @@ body .punto--lleno {
 
 body.dark-mode .punto--lleno {
     background: #5fb6e0;
-}
-
-body .seccion-galeria {
-    border-radius: var(--radio);
-}
-
-body .galeria-raza img.muestra {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    display: block;
 }
 
 /* ---------- Test de personalidad ---------- */
@@ -437,8 +255,7 @@ body .contenedor-resultado-test {
         scroll-behavior: auto !important;
     }
 
-    body .caracteristica,
-    body .contenedor-desarolladores .carta {
+    body .caracteristica {
         opacity: 1;
         transform: none;
     }
@@ -453,109 +270,9 @@ body .contenedor-resultado-test {
         padding: 16px 12px;
     }
 
-    body .carta-texto-raza {
-        padding: 18px 14px;
-    }
-
-    body .seccion-raza p {
-        font-size: 0.9em;
-    }
-
     body .pregunta {
         padding: 14px;
     }
-}
-
-/* ---------- Buscador y filtros ---------- */
-
-body .contenedor-lista {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-}
-
-body .buscador {
-    width: min(560px, 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-body .buscador-entrada {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 14px 22px;
-    font-size: 1.05rem;
-    border-radius: 50px;
-    border: 2px solid var(--color-marca);
-    background: var(--fondo-formulario);
-    color: var(--color-texto);
-    box-shadow: var(--sombra-suave);
-}
-
-body .buscador-entrada::placeholder {
-    color: var(--color-texto);
-    opacity: 0.55;
-}
-
-body .buscador-resultados {
-    font-size: 0.95rem;
-    opacity: 0.8;
-    color: var(--color-texto);
-}
-
-body .contenedorFiltro .cuadroFiltro {
-    max-height: calc(100vh - 60px);
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding-bottom: 40px;
-    box-sizing: border-box;
-}
-
-body .contenedorFiltro .filtro-resultados {
-    padding: 0 0 6px;
-    font-weight: bold;
-    color: var(--color-acento);
-}
-
-body .contenedorFiltro .entradaFiltro {
-    border-radius: 8px;
-    border: none;
-}
-
-body .filtro-casillas {
-    margin: 10px 0;
-    padding: 10px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-}
-
-body .filtro-casillas legend {
-    color: white;
-    padding: 0 6px;
-}
-
-body .contenedorFiltro .filtros .filtro-casilla {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 0;
-    cursor: pointer;
-}
-
-body .filtro-casilla input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--color-marca);
-    flex-shrink: 0;
-}
-
-body .contenedorFiltro:not(.open) .cuadroFiltro {
-    visibility: hidden;
-    transition: visibility 0s 0.5s;
 }
 
 /* ---------- Raza del día (inicio) ---------- */
@@ -747,7 +464,6 @@ body button,
 body input,
 body select,
 body textarea,
-body .carta-texto-raza,
 body .pagina-error {
     font-family: var(--fuente-texto);
 }
@@ -757,7 +473,6 @@ body #area1 h1,
 body .seccion-caracteristicas h2,
 body .raza-del-dia > h2,
 body .raza-del-dia-info h3,
-body .contenedorFiltro h2,
 body h1 {
     font-family: var(--fuente-titulos);
     font-weight: 600;

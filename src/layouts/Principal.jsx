@@ -1,6 +1,6 @@
 import Header from "../components/Header.jsx"
 import Footer from "../components/Footer.jsx"
-import {Outlet} from "react-router-dom"
+import {Outlet, ScrollRestoration} from "react-router-dom"
 
 /**
  * Componente que muestra el layout principal
@@ -16,6 +16,8 @@ export default function Principal({children}) {
                 {children || <Outlet/>}
             </main>
             <Footer/>
+            {/* Al cambiar de página se vuelve arriba; al ir atrás se recupera la posición */}
+            <ScrollRestoration/>
         </>
     )
 }

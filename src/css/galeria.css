@@ -1,114 +1,102 @@
-/* GALERIA */
+/* Galería de la ficha de raza */
 
-.seccion-galeria {
-    padding: 20px;
-    border-radius: 10px;
-    width: 70%;
-    background-color: var(--fondo-formulario);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-
-}
-
-.seccion-galeria h2 {
-    font-size: 1.5em;
-    color: var(--color-texto);
-    margin-bottom: 15px;
-    border-bottom: 2px solid #ddd;
-    padding-bottom: 5px;
+body .seccion-galeria h2 {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+    font-weight: 600;
     text-align: center;
+    color: var(--color-texto);
+    margin-bottom: 22px;
 }
 
-.galeria-raza {
+body .seccion-galeria h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 5px;
+    margin: 12px auto 0;
+    border-radius: 5px;
+    background: var(--color-marca);
+}
+
+body .galeria-raza {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto;
-    gap: 15px;
-    margin: 20px 0;
-    padding: 10px;
-    background-color: var(--fondo-principal);
-    border-radius: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
 }
 
-.galeria-raza img.muestra {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.galeria-raza img.muestra:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-/* Estilos del modal */
-.modal-raza {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-
-.modal-contenido-raza {
-    display: flex;
-    position: relative;
-    background-color: var(--fondo-principal);
-    border-radius: 10px;
-    width: 55%;
-}
-
-.modal-contenido-raza img.imagen-grande {
-    width: 100%;
-    border-radius: 10px;
-    margin: 0;
-}
-
-@media (max-width: 900px) {
-    .modal-contenido-raza {
-        width: 80%;
-    }
-    .galeria-raza {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .modal-contenido-raza {
-        width: 90%;
-    }
-}
-.boton-muestra {
-    background: none;
-    border: none;
+body .boton-muestra {
+    display: block;
     padding: 0;
-    cursor: pointer;
-    border-radius: 8px;
-}
-
-.boton-muestra:focus-visible,
-.cerrar-modal-raza:focus-visible {
-    outline: 3px solid #ffbf47;
-    outline-offset: 2px;
-}
-
-.cerrar-modal-raza {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 40px;
-    height: 40px;
     border: none;
+    border-radius: var(--radio);
+    overflow: hidden;
+    cursor: zoom-in;
+    background: none;
+    box-shadow: var(--sombra-suave);
+}
+
+body .galeria-raza img.muestra {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+body .boton-muestra:hover img.muestra,
+body .boton-muestra:focus-visible img.muestra {
+    transform: scale(1.06);
+}
+
+/* Imagen ampliada */
+body .modal-raza {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+body .modal-contenido-raza {
+    position: relative;
+    max-width: min(900px, 100%);
+    max-height: 90vh;
+}
+
+body .imagen-grande {
+    display: block;
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: var(--radio);
+}
+
+body .cerrar-modal-raza {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.6);
-    color: #fff;
+    border: none;
+    background: #fff;
+    color: #000;
     font-size: 1.6rem;
     line-height: 1;
     cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+@media screen and (max-width: 600px) {
+    body .galeria-raza {
+        gap: 8px;
+    }
+
+    body .cerrar-modal-raza {
+        top: 6px;
+        right: 6px;
+    }
 }
