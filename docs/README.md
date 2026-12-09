@@ -13,6 +13,8 @@ adecuada.
 
 ## Enlaces internos
 
+### [📚 Documentación General](./main)
+
 ### [⚙️ Mini-Guía de Instalación](INSTALACION.md)
 
 ### [✨ Funcionalidades Desarrolladas](FUNCIONALIDADES.md)
@@ -20,6 +22,8 @@ adecuada.
 ### [🛠️ Documento de Desarrollo](DESARROLLO.md)
 
 ### [🔗 Documento de Integración](INTEGRACION.md)
+
+### [📊 Documento de Reflexion](REFLEXION.md)
 
 ---
 
