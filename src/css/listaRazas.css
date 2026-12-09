@@ -229,42 +229,6 @@ body.dark-mode .barra-razas-limpiar {
     color: #5fb6e0;
 }
 
-/* ---------- Botones genéricos ---------- */
-
-body .boton-principal,
-body .boton-secundario {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 22px;
-    border-radius: 999px;
-    font-weight: bold;
-    font-size: 1rem;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
-}
-
-body .boton-principal {
-    background: var(--color-marca);
-    color: #fff;
-    border: 2px solid var(--color-marca);
-}
-
-body .boton-principal:hover {
-    background: var(--color-marca-oscuro);
-}
-
-body .boton-secundario {
-    background: transparent;
-    color: var(--color-texto);
-    border: 2px solid rgba(127, 127, 127, 0.4);
-}
-
-body .boton-secundario:hover {
-    border-color: var(--color-texto);
-}
-
 /* ---------- Sin resultados ---------- */
 
 body .sin-resultados {
