@@ -216,7 +216,7 @@ comparaciones.
   en el navegador.
 - **[Fetch API](https://developer.mozilla.org/es/docs/Web/API/Fetch_API):** Para obtener datos de la API de forma
   asíncrona.
-- **API:** Datos obtenidos de [Open Dog Registry](https://registry.dog/).
+- **API:** Datos obtenidos de [Open Dog Registry](https://open-dog-registry.web.app/).
 
 ### 🔧 **Desarrollo**
 

@@ -76,34 +76,6 @@ body .header .navbar .boton-icono:hover img {
     transform: translateY(-3px) scale(1.08);
 }
 
-/* ---------- Pie de página: el texto queda sobre el azul y se lee mejor ---------- */
-
-body .footer {
-    background: linear-gradient(180deg, var(--fondo-principal) 0%, var(--color-marca) 55%);
-    padding-top: 40px;
-}
-
-body .footer p {
-    font-weight: normal;
-    font-size: 1em;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-}
-
-body .footer p:first-child {
-    font-weight: bold;
-    font-size: 1.1em;
-}
-
-body .footer a {
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-body .footer a:hover {
-    color: var(--color-acento);
-}
-
 /* ---------- Puntuación con puntos ---------- */
 
 body .puntuacion {

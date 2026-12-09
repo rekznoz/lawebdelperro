@@ -9,7 +9,7 @@ de **Codigo** no se muestran correctamente en **GitHub Pages**. 😊
 
 ### **🌐 Integración de la API en el Sitio Web de Razas de Perros 🐶**
 
-La API de [Open Dog Registry](https://registry.dog/) (`https://v1-3k26ucvzka-uc.a.run.app`) permite que nuestra aplicación acceda en tiempo real a información
+La API de [Open Dog Registry](https://open-dog-registry.web.app/) (`https://v1-3k26ucvzka-uc.a.run.app`) permite que nuestra aplicación acceda en tiempo real a información
 sobre razas de perros, enriquecida por la colaboración de una comunidad de usuarios. A continuación, se describen los
 pasos clave para integrar esta API de manera efectiva.
 
