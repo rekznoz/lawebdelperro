@@ -4,12 +4,13 @@ import Carrusel from "../components/Carrusel.jsx"
 
 import BloqueCaracteristicas from "../components/BloqueCaracteristicas.jsx"
 import BloqueDesarrolladores from "../components/BloqueDesarrolladores.jsx"
+import {useMemo} from "react"
 import {useRazaContext} from "../context/RazasC.jsx"
 import {Loading} from "../components/Loading.jsx"
 
 import filtro from '../assets/inicio/filtro.png'
 import responsivo from '../assets/inicio/responsivo.png'
-import login from '../assets/inicio/login.png'
+import test from '../assets/navbar/personalidad.png'
 import favoritos from '../assets/inicio/favorito.png'
 
 import cristian from '../assets/desarrolladores/cristian.png'
@@ -23,7 +24,7 @@ const listaCaracteristicas = [
     {
         title: 'Filtro',
         icon: filtro,
-        descripcion: 'Busqueda personalizada de razas por caracteristiacas como por ejemplo: tamaño, peso, esperanza de vida, etc.',
+        descripcion: 'Búsqueda personalizada de razas por características como por ejemplo: tamaño, peso, esperanza de vida, etc.',
         delay: 0
     },
     {
@@ -33,15 +34,15 @@ const listaCaracteristicas = [
         delay: 0.3
     },
     {
-        title: 'Login',
-        icon: login,
-        descripcion: 'Acceso a la plataforma mediante un sistema de autenticación seguro.',
+        title: 'Test',
+        icon: test,
+        descripcion: 'Responde 10 preguntas y descubre qué raza encaja contigo.',
         delay: 0.6
     },
     {
         title: 'Favoritos',
         icon: favoritos,
-        descripcion: 'Guarda tus razas favoritas para tenerlas a la mano.',
+        descripcion: 'Guarda tus razas favoritas en tu navegador, sin necesidad de registrarte.',
         delay: 1
     }
 ]
@@ -51,43 +52,37 @@ const listaDesarrolladores = [
         nombre: 'Rafael',
         imagen: rafael,
         descripcion: 'Hizo el frontend de la aplicacion y el diseño de la misma',
-        color: "azul",
-        perfil: 'A2vE7Aihw3TMTtw7JYxqQXSHzjK2'
+        color: "azul"
     },
     {
         nombre: 'Gustavo',
         imagen: gustavo,
         descripcion: 'Jugó todo el dia Age of Empires y EA Sports FC, pero aportó en cuestion de diseño',
-        color: "rojo",
-        perfil: '6dpXodtGvwZSMJ3ADyC8jHEFv8y1'
+        color: "rojo"
     },
     {
         nombre: 'Cristian',
         imagen: cristian,
         descripcion: 'Es el mas trabajador del equipo y el que mas aporta en cuestion de esfuerzo',
-        color: "verde",
-        perfil: 'fugaNckZyRPiVoJYSbZfUd9CMav1'
+        color: "verde"
     },
     {
         nombre: 'Sergio',
         imagen: sergio,
         descripcion: 'No paró de molestar con sus ruidos y quejas continuas',
-        color: "naranja",
-        perfil: 'FSPR77VGiWYQxbV2AfH99CzjfC32'
+        color: "naranja"
     },
     {
         nombre: 'Serafin',
         imagen: serafin,
         descripcion: 'Molesto al equipo con sus chistes malos y su falta de sueño',
-        color: "amarillo",
-        perfil: 'oa8GV71hIrfLJZI9PfCtvhdUbaq2'
+        color: "amarillo"
     },
     {
         nombre: 'Ana',
         imagen: ana,
         descripcion: 'Es la que mas aporta en cuestion de organizacion y logistica',
-        color: "morado",
-        perfil: 'AAAAA'
+        color: "morado"
     }
 ]
 
@@ -100,22 +95,30 @@ export default function Inicio() {
     //const {razas} = useLoaderData()
     const {razas, loading, error} = useRazaContext()
 
+    // 12 imágenes al azar para el carrusel (se eligen una sola vez)
+    const imagenes = useMemo(() => {
+        if (!razas) return []
+        const copia = [...razas]
+        for (let i = copia.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copia[i], copia[j]] = [copia[j], copia[i]]
+        }
+        return copia.slice(0, 12).map(raza => ({src: raza.images.small.outdoors, alt: raza.general.name}))
+    }, [razas])
+
     if (loading) {
         return <Loading/>
     }
 
     if (error) {
-        throw new Response('Error al obtener las razas', {status: 404})
+        throw new Response(error, {status: 503})
     }
-
-    // array de imagenes de las razas
-    const imagenes = razas.map(raza => raza["images"]["small"]["outdoors"])
-        .sort(() => Math.random() - 0.5)
 
     return (
         <>
+            <h1 className="sr-only">La Web del Perro: razas de perros, test y favoritos</h1>
             {
-                razas && razas.length > 0 &&
+                imagenes.length > 0 &&
                 <div id='area1'>
                     {/* Seccion de carrusel */}
                     <Carrusel imagenes={imagenes}/>

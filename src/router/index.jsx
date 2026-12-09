@@ -9,138 +9,35 @@ import {Raza} from "./raza.jsx"
 import {Contacto} from "./contacto.jsx"
 import {Favoritos} from "./favoritos.jsx"
 import {Error} from "./error.jsx"
-import {Perfil} from "./perfil.jsx"
-import {PerfilPublico} from "./perfilPublico.jsx"
-import {FavoritosPublico} from "./favoritosPublico.jsx"
 
-import PrivadoFavoritos from "../layouts/PrivadoFavoritos.jsx"
-
-// import {getRazas} from "../hooks/GetRazas.jsx"
 import {GetDataRaza} from "../hooks/GetDataRaza.jsx"
-
 import {Loading} from "../components/Loading.jsx"
-import {obtenerFavoritosPublico, obtenerUsuarioPublico} from "../config/FirebaseDB.jsx"
+
+/**
+ * Envuelve un componente cargado con lazy() en un Suspense
+ * @param {JSX.Element} elemento - Componente a mostrar
+ * @returns {JSX.Element}
+ */
+const conCarga = (elemento) => <Suspense fallback={<Loading/>}>{elemento}</Suspense>
 
 /*
-    Configuración de las rutas de la aplicación
-    - Se carga el componente Principal
-    - Se definen las rutas de la aplicación
-    - Se cargan los componentes de las rutas
-    - Se define un componente de carga mientras se cargan los demás componentes
+    Configuración de las rutas de la aplicación.
+    La web es estática: todos los datos vienen de la API de razas
+    y los favoritos se guardan en el navegador.
  */
 export const router = createBrowserRouter([
     {
         path: '/',
-        element: (
-            <Suspense fallback={<Loading/>}>
-                <Principal/>
-            </Suspense>
-        ),
-        errorElement: (
-            <Suspense fallback={<Loading/>}>
-                <Principal>
-                    <Error/>
-                </Principal>
-            </Suspense>
-        ),
+        element: conCarga(<Principal/>),
+        errorElement: conCarga(<Principal><Error/></Principal>),
+        hydrateFallbackElement: <Loading/>,
         children: [
-            {
-                index: true,
-                element: (
-                    <Suspense fallback={<Loading/>}>
-                        <Inicio/>
-                    </Suspense>
-                ),
-                //loader: getRazas,
-            },
-            {
-                path: '/test',
-                element: (
-                    <Suspense fallback={<Loading/>}>
-                        <Personalidad/>
-                    </Suspense>
-                ),
-            },
-            {
-                path: '/contacto',
-                element: (
-                    <Suspense fallback={<Loading/>}>
-                        <Contacto/>
-                    </Suspense>
-                ),
-            },
-            {
-                path: '/razas',
-                element: (
-                    <Suspense fallback={<Loading/>}>
-                        <ListaRazas/>
-                    </Suspense>
-                ),
-                //loader: getRazas,
-            },
-            {
-                path: '/razas/:id',
-                element: (
-                    <Suspense fallback={<Loading/>}>
-                        <Raza/>
-                    </Suspense>
-                ),
-                loader: GetDataRaza,
-            },
-            {
-                path: '/favoritos',
-                element: (
-                    <Suspense fallback={<Loading/>}>
-                        <PrivadoFavoritos/>
-                    </Suspense>
-                ),
-                children: [
-                    {
-                        index: true,
-                        element: (
-                            <Suspense fallback={<Loading/>}>
-                                <Favoritos/>
-                            </Suspense>
-                        ),
-                    }
-                ]
-            },
-            {
-                path: '/favoritos/:id',
-                element: (
-                    <Suspense fallback={<Loading/>}>
-                        <FavoritosPublico/>
-                    </Suspense>
-                ),
-                loader: obtenerFavoritosPublico,
-            },
-            {
-                path: '/perfil',
-                element: (
-                    <Suspense fallback={<Loading/>}>
-                        <PrivadoFavoritos/>
-                    </Suspense>
-                ),
-                children: [
-                    {
-                        index: true,
-                        element: (
-                            <Suspense fallback={<Loading/>}>
-                                <Perfil/>
-                            </Suspense>
-                        ),
-                    }
-                ]
-            },
-            {
-                path: '/perfil/:id',
-                element: (
-                    <Suspense fallback={<Loading/>}>
-                        <PerfilPublico/>
-                    </Suspense>
-                ),
-                loader: obtenerUsuarioPublico,
-            },
+            {index: true, element: conCarga(<Inicio/>)},
+            {path: 'test', element: conCarga(<Personalidad/>)},
+            {path: 'contacto', element: conCarga(<Contacto/>)},
+            {path: 'razas', element: conCarga(<ListaRazas/>)},
+            {path: 'razas/:id', element: conCarga(<Raza/>), loader: GetDataRaza},
+            {path: 'favoritos', element: conCarga(<Favoritos/>)},
         ],
     },
 ])

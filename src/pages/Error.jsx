@@ -1,4 +1,4 @@
-import {Link, useRouteError} from "react-router-dom"
+import {Link, isRouteErrorResponse, useRouteError} from "react-router-dom"
 
 import dog_error from '../assets/error/error_dog.gif'
 
@@ -8,6 +8,21 @@ import dog_error from '../assets/error/error_dog.gif'
  */
 export default function Error() {
     const error = useRouteError()
+
+    let mensaje = "Ha ocurrido un error inesperado."
+    let estado = null
+
+    if (isRouteErrorResponse(error)) {
+        estado = error.status
+        mensaje = error.status === 404
+            ? (typeof error.data === 'string' && error.data) || "La página que buscas no existe."
+            : (typeof error.data === 'string' && error.data) || error.statusText || mensaje
+    } else if (error instanceof Response) {
+        estado = error.status
+    } else if (error?.message) {
+        mensaje = error.message
+    }
+
     return (
         <>
             <div id='area1'>
@@ -18,37 +33,12 @@ export default function Error() {
             </div>
             <div id="area2">
                 <div className="pagina-error">
-                    <p className="mensaje-error">
-                        {error.message || "Ha ocurrido un error inesperado."}
-                    </p>
-
-                    {/* Mostrar el código de error si está disponible */}
-                    {/*
-                        error.code && (
-                        <div className="codigo-error">
-                            <strong>Código </strong> <p>{error.code}</p>
-                        </div>
-                    )
-                    */
-                    }
-
-                    {/* Mostrar el estado HTTP si está disponible */}
-                    {error.status && (
+                    <p className="mensaje-error">{mensaje}</p>
+                    {estado && (
                         <div className="estado-error">
-                            <strong>Estado HTTP </strong> {error.status}
+                            <strong>Estado HTTP </strong> {estado}
                         </div>
                     )}
-
-                    {/* Detalles del error (stack) */}
-                    {/*
-                        error.stack && (
-                        <div className="error-stack">
-                            <strong>Detalles del error </strong>
-                            <pre>{error.stack}</pre>
-                        </div>
-                    )
-                    */
-                    }
                 </div>
             </div>
             <div id="area3">

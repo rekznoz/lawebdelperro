@@ -96,7 +96,9 @@
     padding: 20px;
 }
 
-.contenedorFiltro p {
+.contenedorFiltro p,
+.contenedorFiltro .filtros label {
+    display: block;
     color: white;
     padding-top: 10px;
     padding-bottom: 10px;
@@ -170,4 +172,8 @@
         width: 100%;
     }
 
+}
+.contenedorFiltro .filtros > div {
+    display: flex;
+    flex-direction: column;
 }

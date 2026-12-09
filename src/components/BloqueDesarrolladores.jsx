@@ -11,17 +11,16 @@ import Desarrollador from "./Desarrollador.jsx"
 export default function BloqueDesarrolladores({listaDesarrolladores}) {
     return (
         <div className="desarrolladores">
-            <h1>Desarrolladores</h1>
+            <h2>Desarrolladores</h2>
             <div className="contenedor-desarolladores">
                 {
-                    listaDesarrolladores.map((desarrollador, index) => (
+                    listaDesarrolladores.map((desarrollador) => (
                         <Desarrollador
-                            key={index}
+                            key={desarrollador.nombre}
                             nombre={desarrollador.nombre}
                             imagen={desarrollador.imagen}
                             descripcion={desarrollador.descripcion}
                             color={desarrollador.color}
-                            perfil={desarrollador.perfil}
                         />
                     ))
                 }

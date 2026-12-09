@@ -12,7 +12,7 @@ export default function Notificacion(atributos) {
 
     return (
         <>
-            <div className="popup-container">
+            <div className="popup-container" role="status" aria-live="polite">
 
                 {mensaje && tipo === 'success' && (
                     <div className="popup success-popup">

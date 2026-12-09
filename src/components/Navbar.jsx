@@ -1,28 +1,23 @@
 import {NavLink, useLocation} from "react-router-dom"
-// Importar imágenes
+import {useEffect, useState} from "react"
+
 import inicio from '../assets/navbar/inicio.png'
 import razas from '../assets/navbar/razas.png'
 import personalidad from '../assets/navbar/personalidad.png'
 import contacto from '../assets/navbar/contacto.png'
-import login from '../assets/navbar/login.png'
-import logout from '../assets/navbar/logout.png'
 import claro from '../assets/navbar/claro.png'
 import oscuro from '../assets/navbar/oscuro.png'
 import fav from '../assets/fav.png'
-import perfil from '../assets/navbar/perfil.png'
 
-import {useContext, useState} from "react"
-import {UsuarioC} from "../context/UsuarioC.jsx"
-import {firebaseLogout} from "../config/FirebaseAuth.jsx"
+const CLAVE_TEMA = 'lawebdelperro:tema'
 
-// Array de objetos con las rutas y sus respectivas imágenes
-// Se selecciona un Array porque permite una mejor ampliacion de rutas y manejo de las mismas
+// Rutas de la barra de navegación
 const navItems = [
-    { to: "/", img: inicio, alt: "Inicio", label: "Ir a la página de inicio" },
-    { to: "/razas", img: razas, alt: "Razas", label: "Explorar razas de perros" },
-    { to: "/test", img: personalidad, alt: "Test", label: "Conocer más sobre nosotros" },
-    { to: "/contacto", img: contacto, alt: "Contacto", label: "Ir a la página de contacto" },
-    //{ to: "/login", img: login, alt: "Icono para login", label: "Iniciar sesión o registrarse" },
+    {to: "/", img: inicio, texto: "Inicio", label: "Ir a la página de inicio"},
+    {to: "/razas", img: razas, texto: "Razas", label: "Explorar razas de perros"},
+    {to: "/test", img: personalidad, texto: "Test", label: "Hacer el test de personalidad"},
+    {to: "/favoritos", img: fav, texto: "Favoritos", label: "Ver mis razas favoritas"},
+    {to: "/contacto", img: contacto, texto: "Contacto", label: "Ir a la página de contacto"},
 ]
 
 /**
@@ -31,111 +26,59 @@ const navItems = [
  */
 export default function Navbar() {
 
-    // Obtener la ruta actual para condicionarla despues
     const paginaActual = useLocation()
-    const [modo, setModo] = useState('claro')
-    const [fade, setFade] = useState(false)  // Estado para controlar la animación fade
-    const {usuario, setUsuario} = useContext(UsuarioC)
+    const [modoOscuro, setModoOscuro] = useState(() => document.body.classList.contains('dark-mode'))
+    const [fade, setFade] = useState(false)
+
+    useEffect(() => {
+        document.body.classList.toggle('dark-mode', modoOscuro)
+    }, [modoOscuro])
 
     const cambiarModo = () => {
-        // Iniciar la animación fade
         setFade(true)
         setTimeout(() => {
-            // Cambiar el modo después de la animación
-            const nuevoModo = modo === 'claro' ? 'oscuro' : 'claro'
-            setModo(nuevoModo)
-            document.body.classList.toggle('dark-mode')
-            // Finalizar la animación fade
+            const nuevoModo = !modoOscuro
+            setModoOscuro(nuevoModo)
+            try {
+                localStorage.setItem(CLAVE_TEMA, nuevoModo ? 'oscuro' : 'claro')
+            } catch {
+                // Sin localStorage el tema no se recuerda
+            }
             setFade(false)
-        }, 300) // Tiempo que coincide con la duración del fade en CSS
-    }
-
-    const mostarLogin = () => {
-        // Mostrar el modal de Login
-        const modal = document.getElementById('modal-login-registro')
-        modal.style.display = 'block'
-    }
-
-    const desloguearUsuario = async () => {
-        await firebaseLogout()
-            .then(() => {
-                setUsuario(null)
-            })
-            .catch(error => {
-                console.error(error)
-            })
+        }, 300) // Coincide con la duración del fade en CSS
     }
 
     return (
-        <header className='contenedorHeader'>
+        <div className='contenedorHeader'>
             <NavLink to={'/'} aria-label='Ir a la página de inicio'>
-                <h1 className='titulo'>La Web del Perro!</h1>
+                <p className='titulo'>La Web del Perro!</p>
             </NavLink>
-            <nav className='navbar'>
+            <nav className='navbar' aria-label="Navegación principal">
                 <ul>
-                    {
-                        /*
-                           Mapeo de las rutas para mostrar los enlaces
-                            - Se filtra la ruta actual para no mostrarla
-                            - Se mapean las rutas restantes
-                         */
-                        navItems
-                        // Filtro de la pagina actual
+                    {navItems
+                        // No mostrar el enlace de la página actual
                         .filter(pagina => pagina.to !== paginaActual.pathname)
-                        .map((pagina, index) => (
-                            <li className='enlacesnav' key={index}>
+                        .map(pagina => (
+                            <li className='enlacesnav' key={pagina.to}>
                                 <NavLink to={pagina.to} aria-label={pagina.label}>
-                                    <img src={pagina.img} alt={pagina.alt}/>
+                                    <img src={pagina.img} alt=""/>
                                 </NavLink>
-                                <span className="tooltip-text">{pagina.alt}</span>
+                                <span className="tooltip-text" aria-hidden="true">{pagina.texto}</span>
                             </li>
-                        ))
-                    }
-                    {/* Botón para ir a favoritos */}
-                    {
-                        usuario && paginaActual.pathname !== '/favoritos' && (
-                            <li className='enlacesnav'>
-                                <NavLink to='/favoritos' aria-label='Ir a favoritos'>
-                                    <img src={fav} alt='Favoritos'/>
-                                </NavLink>
-                                <span className="tooltip-text">Favoritos</span>
-                            </li>
-                        )
-                    }
-                    {
-                        usuario && paginaActual.pathname !== '/perfil' && (
-                            <li className='enlacesnav'>
-                                <NavLink to='/perfil' aria-label='Ir a perfil'>
-                                    <img src={perfil} alt='Perfil'/>
-                                </NavLink>
-                                <span className="tooltip-text">Perfil</span>
-                            </li>
-                        )
-                    }
-                    {/* Botón para el modal del Login */}
-                    <li className='enlacesnav'>
-                        {
-                            usuario ? (
-                                <img src={logout} alt='Logout' onClick={desloguearUsuario}/>
-                            ) : (
-                                <img src={login} alt='Login' onClick={mostarLogin}/>
-                            )
-                        }
-                        <span className="tooltip-text">
-                            {usuario ? 'Logout' : 'Login'}
-                        </span>
-                    </li>
-                    {/* Botón para cambiar el modo */}
-                    <li className={`enlacesnav ${fade ? 'fade' : ''}`} >
-                        <img
-                            src={modo === 'claro' ? oscuro : claro}
-                            alt={`Cambiar a modo ${modo === 'claro' ? 'claro' : 'oscuro'}`}
+                        ))}
+                    <li className={`enlacesnav ${fade ? 'fade' : ''}`}>
+                        <button
+                            type="button"
+                            className="boton-icono"
                             onClick={cambiarModo}
-                        />
-                        <span className="tooltip-text">{modo === 'claro' ? 'Oscuro' : 'Claro'}</span>
+                            aria-label={modoOscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+                        >
+                            <img src={modoOscuro ? claro : oscuro} alt=""/>
+                        </button>
+                        <span className="tooltip-text" aria-hidden="true">{modoOscuro ? 'Claro' : 'Oscuro'}</span>
                     </li>
                 </ul>
             </nav>
-        </header>
+        </div>
     )
 }

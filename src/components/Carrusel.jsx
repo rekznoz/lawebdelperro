@@ -2,73 +2,61 @@ import {useWindowSize} from "../hooks/UseWindowSize.jsx"
 import {useEffect, useState} from "react"
 import '../css/carrusel.css'
 
+const INTERVALO_MS = 10000
+
 /**
  * Componente que muestra un carrusel de imágenes
  * @param {Object} atributos - Atributos del componente
- * @param {Array} atributos.imagenes - Lista de imágenes
+ * @param {Array<{src: string, alt: string}>} atributos.imagenes - Lista de imágenes
  * @returns {JSX.Element} Componente
  */
 export default function Carrusel({imagenes}) {
 
-    let totalImagenes = 3
-    let intervalo
-
     const size = useWindowSize()
     const [indiceActual, setIndiceActual] = useState(0)
 
+    let porVista = 3
+    if (size.width < 600) {
+        porVista = 1
+    } else if (size.width < 900) {
+        porVista = 2
+    }
+    porVista = Math.min(porVista, imagenes.length)
+    const ultimoIndice = Math.max(0, imagenes.length - porVista)
+
     useEffect(() => {
         setIndiceActual(0)
-    }, [size.width])
+    }, [porVista])
 
-    if (size.width < 600) {
-        totalImagenes = 1
-    } else if (size.width < 900) {
-        totalImagenes = 2
-    } else {
-        totalImagenes = 3
-    }
+    const anteriorImagen = () => setIndiceActual(i => i === 0 ? ultimoIndice : i - 1)
+    const siguienteImagen = () => setIndiceActual(i => i >= ultimoIndice ? 0 : i + 1)
 
-    const anteriorImagen = () => {
-        setIndiceActual((indicePrevio) =>
-            indicePrevio === 0 ? imagenes.length - totalImagenes : indicePrevio - 1
-        )
-        clearInterval(intervalo)
-    }
-
-    const siguienteImagen = () => {
-        setIndiceActual((indicePrevio) =>
-            indicePrevio >= imagenes.length - totalImagenes ? 0 : indicePrevio + 1
-        )
-        clearInterval(intervalo)
-    }
-
-    // Cambia de imagen cada 5 segundos
+    // Avanza solo cada 10 segundos; el temporizador se reinicia con cada cambio
     useEffect(() => {
-        intervalo = setInterval(() => {
-            setIndiceActual((indicePrevio) =>
-                indicePrevio >= imagenes.length - totalImagenes ? 0 : indicePrevio + 1
-            )
-        }, 10000)
+        const intervalo = setInterval(() => {
+            setIndiceActual(i => i >= ultimoIndice ? 0 : i + 1)
+        }, INTERVALO_MS)
         return () => clearInterval(intervalo)
-    }, [indiceActual])
-    
+    }, [indiceActual, ultimoIndice])
+
     return (
-        <div className="carrusel">
-            <button className="boton_carrusel anterior" onClick={anteriorImagen}>
+        <div className="carrusel" role="region" aria-roledescription="carrusel" aria-label="Fotos de razas">
+            <button type="button" className="boton_carrusel anterior" onClick={anteriorImagen}
+                    aria-label="Imagen anterior">
                 &#10094;
             </button>
             <div className="contenedor_imagenes_carrusel"
-                 style={{
-                     transform: `translateX(-${indiceActual * (100 / totalImagenes)}%)`,
-                 }}
+                 style={{transform: `translateX(-${indiceActual * (100 / porVista)}%)`}}
             >
                 {imagenes.map((imagen, index) => (
-                    <div className="imagen_carrusel" key={index}>
-                        <img className="animacion-brillo" src={imagen} alt={`Slide ${index + 1}`}/>
+                    <div className="imagen_carrusel" key={imagen.src}>
+                        <img className="animacion-brillo" src={imagen.src} alt={imagen.alt}
+                             loading={index < 3 ? "eager" : "lazy"}/>
                     </div>
                 ))}
             </div>
-            <button className="boton_carrusel siguiente" onClick={siguienteImagen}>
+            <button type="button" className="boton_carrusel siguiente" onClick={siguienteImagen}
+                    aria-label="Imagen siguiente">
                 &#10095;
             </button>
         </div>

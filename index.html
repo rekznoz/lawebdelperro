@@ -1,39 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
       <title>La Web del Perro</title>
 
-      <!-- Descripción y palabras clave -->
-      <meta name="description" content="Descubre todo sobre perros: cuidados, razas, consejos y más." />
-      <meta name="keywords" content="perros, razas de perros, cuidados de perros, mascotas, consejos para perros" />
-      <meta name="author" content="RekZ" />
+      <meta name="description" content="Explora más de 200 razas de perros, fíltralas por tamaño, peso o esperanza de vida, guarda tus favoritas y descubre tu raza ideal con nuestro test." />
+      <meta name="theme-color" content="#2f8cba" />
 
       <!-- Favicon -->
       <link rel="icon" type="image/png" href="/logo.png" />
       <link rel="apple-touch-icon" href="/logo.png" />
 
-      <!-- Open Graph para redes sociales
+      <!-- Precarga de la API de razas -->
+      <link rel="preconnect" href="https://v1-3k26ucvzka-uc.a.run.app" crossorigin />
+      <link rel="preconnect" href="https://raw.githubusercontent.com" />
+
+      <!-- Open Graph para redes sociales -->
       <meta property="og:title" content="La Web del Perro" />
-      <meta property="og:description" content="Tu guía completa para el cuidado y disfrute de tu perro." />
-      <meta property="og:image" content="/images/og-image.jpg" />
-      <meta property="og:url" content="https://www.lawebdelperro.com" />
+      <meta property="og:description" content="Razas de perros, filtros, favoritos y un test para descubrir tu raza ideal." />
+      <meta property="og:image" content="/logo.png" />
       <meta property="og:type" content="website" />
-      -->
-
-      <!-- Twitter Card
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="La Web del Perro" />
-      <meta name="twitter:description" content="Información y consejos sobre perros en un solo lugar." />
-      <meta name="twitter:image" content="/images/twitter-card.jpg" />
-      <meta name="twitter:site" content="@lawebdelperro" />
-      -->
-
+      <meta property="og:locale" content="es_ES" />
+      <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- Formulario oculto para que Netlify Forms detecte el formulario de contacto al desplegar -->
+    <form name="contacto" data-netlify="true" hidden>
+      <input type="text" name="nombre" />
+      <input type="email" name="email" />
+      <input type="tel" name="telefono" />
+      <input type="text" name="intereses" />
+      <input type="text" name="tienePerros" />
+      <input type="text" name="razaFavorita" />
+      <textarea name="mensaje"></textarea>
+    </form>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -95,26 +95,17 @@ https://github.com/user-attachments/assets/a3b0b080-4f09-4190-8113-a6406e11af38
 
 https://github.com/user-attachments/assets/7997c59a-0191-4f4b-ad33-3a1a9dd8a0ec
 
-## **🔒 Autenticación**
+## **⭐ Favoritos**
 
 ### **📝 Descripción:**
 
-- **Página**: `Autenticación`
-- **Descripción**: Registro e inicio de sesión de usuarios.
+- **Página**: `Favoritos`
+- **Descripción**: Razas guardadas por el usuario, sin necesidad de cuenta.
 - **Funcionalidades**:
-    - **`Login`**: Modal de inicio de sesión.
-    - **`Registro`**: Modal de creación de cuenta.
-    - **`Firebase`**: Configuración y manejo de autenticación.
-    - **`Contexto de Usuario`**: Almacenamiento de datos de usuario autenticado.
-    - **`Proteccion de Rutas`**: Implementación de protección de rutas privadas.
-    - **`Actualización de Perfil`**: Funcionalidad para actualizar la información del usuario.
-    - **`Favoritos`**: Página para mostrar las razas favoritas del usuario.
-    - **`Agregar a Favoritos`**: Funcionalidad para agregar y quitar razas de favoritos.
+    - **`Agregar a Favoritos`**: La estrella de cada raza la añade o la quita.
+    - **`Almacenamiento local`**: Los favoritos se guardan en el navegador (`localStorage`) y se sincronizan entre
+      pestañas abiertas.
+    - **`Filtros y paginación`**: Los mismos que en la lista de razas.
 
-### **🔒 Autenticación**
-
-https://github.com/user-attachments/assets/e7061f46-77ef-4981-a009-c8bb9c56b9b4
-
-### **👤 Perfil Público de Usuario y ⭐ Favoritos**
-
-https://github.com/user-attachments/assets/db983e23-3fa9-420d-ab19-fcc487e7b633
+> La versión anterior usaba Firebase (login, perfiles y favoritos en Firestore). Se eliminó al dejar de funcionar la
+> base de datos.

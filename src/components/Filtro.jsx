@@ -1,9 +1,20 @@
 import '../css/filtro.css'
 import {useState} from "react"
+import {librasAKg, pulgadasACm} from "../utils/unidades.js"
 
-function renderFiltroTexto(valor, texto, unidad = '') {
-    return valor === 0 ? `${texto} = Indefinido` : `${texto} = ${valor}${unidad}`
-}
+const sinLimite = 'Sin límite'
+
+// Controles numéricos del filtro
+const rangos = [
+    {campo: 'popularidad', id: 'filtroPopularidad', titulo: 'Popularidad mínima', max: 5,
+        texto: v => v === 0 ? 'Cualquiera' : `${v} de 5`},
+    {campo: 'altura', id: 'filtroAltura', titulo: 'Altura máxima', max: 30,
+        texto: v => v === 0 ? sinLimite : `${pulgadasACm(v)} cm`},
+    {campo: 'peso', id: 'filtroPeso', titulo: 'Peso máximo', max: 175,
+        texto: v => v === 0 ? sinLimite : `${librasAKg(v)} kg`},
+    {campo: 'vida', id: 'filtroVida', titulo: 'Esperanza de vida máxima', max: 17,
+        texto: v => v === 0 ? sinLimite : `${v} años`},
+]
 
 /**
  * Componente que muestra un filtro de búsqueda
@@ -14,151 +25,76 @@ function renderFiltroTexto(valor, texto, unidad = '') {
  * @param {Object} atributos.filtroDefault - Filtro por defecto
  * @returns {JSX.Element} Componente
  */
-export default function Filtro(atributos) {
+export default function Filtro({grupos, filtro, setFiltro, filtroDefault}) {
 
-    const {grupos, filtro, setFiltro, filtroDefault} = atributos
     const [isOpen, setIsOpen] = useState(false)
 
-    const limpiarFiltro = () => {
-        setFiltro(filtroDefault)
-    }
+    const filtroActivo = Object.keys(filtroDefault).some(clave => filtro[clave] !== filtroDefault[clave])
 
-    const handleFiltro = (event) => {
-        if (event.target.id === 'filtroNombre') {
-            setFiltro({
-                ...filtro,
-                nombre: event.target.value
-            })
-        }
-        if (event.target.id === 'filtroGrupo') {
-            setFiltro({
-                ...filtro,
-                grupo: event.target.value
-            })
-        }
-        if (event.target.id === 'filtroPopularidad') {
-            setFiltro({
-                ...filtro,
-                popularidad: parseInt(event.target.value)
-            })
-        }
-        if (event.target.id === 'filtroAltura') {
-            setFiltro({
-                ...filtro,
-                altura: parseInt(event.target.value)
-            })
-        }
-        if (event.target.id === 'filtroPeso') {
-            setFiltro({
-                ...filtro,
-                peso: parseInt(event.target.value)
-            })
-        }
-        if (event.target.id === 'filtroVida') {
-            setFiltro({
-                ...filtro,
-                vida: parseInt(event.target.value)
-            })
-        }
-    }
+    const cambiar = (campo, valor) => setFiltro({...filtro, [campo]: valor})
 
     return (
-        <>
-            {/* Contenedor de Filtros */}
-            <div className={`contenedorFiltro ${isOpen ? "open" : ""}`}>
-                {/* Botón flotante */}
-                <div className="botones-filtros">
-                    <button
-                        className="abrirFiltro"
-                        onClick={() => setIsOpen(!isOpen)}
-                    >
-                        {isOpen ? "<" : ">"}
-                        <span className="texto-lado-boton">{
-                            isOpen ? "Cerrar Filtros" : "Abrir Filtros"
-                        }</span>
+        <div className={`contenedorFiltro ${isOpen ? "open" : ""}`}>
+            <div className="botones-filtros">
+                <button
+                    type="button"
+                    className="abrirFiltro"
+                    onClick={() => setIsOpen(!isOpen)}
+                    aria-expanded={isOpen}
+                    aria-controls="cuadro-filtro"
+                >
+                    <span aria-hidden="true">{isOpen ? "<" : ">"}</span>
+                    <span className="texto-lado-boton">{isOpen ? "Cerrar Filtros" : "Abrir Filtros"}</span>
+                </button>
+
+                {/* Botón para limpiar filtros si se están usando */}
+                {filtroActivo && (
+                    <button type="button" className="limpiarFiltro" onClick={() => setFiltro(filtroDefault)}>
+                        <span aria-hidden="true">X</span>
+                        <span className="texto-lado-boton">Limpiar Filtros</span>
                     </button>
-                    { /* Texto al lado del boton */}
-
-                    {/* Botón para limpiar filtros si se estan usando */}
-
-                    {
-                        filtro.nombre !== '' || filtro.grupo !== '' || filtro.popularidad !== 0 || filtro.altura !== 0 || filtro.peso !== 0 || filtro.vida !== 0
-                            ? <button
-                                className="limpiarFiltro"
-                                onClick={limpiarFiltro}
-                            >
-                                X
-                                <span className="texto-lado-boton">Limpiar Filtros</span>
-                            </button> : null
-                    }
-
-                </div>
-                <div className="cuadroFiltro">
-                    <h2>Filtros de Búsqueda</h2>
-                    <div className="filtros">
-                        <p>Nombre:</p>
-                        <input
-                            id="filtroNombre"
-                            className='entradaFiltro'
-                            type="text"
-                            value={filtro.nombre}
-                            onChange={handleFiltro}
-                            placeholder="Buscar..."
-                        />
-                        <p>Grupo:</p>
-                        <select
-                            id="filtroGrupo"
-                            className='entradaFiltro'
-                            value={filtro.grupo}
-                            onChange={handleFiltro}>
-                            <option value="">Todos</option>
-                            {grupos.map((grupo, index) => (
-                                <option key={index} value={grupo}>{grupo}</option>
-                            ))}
-                        </select>
-                        <p>{renderFiltroTexto(filtro.popularidad, 'Rango de Popularidad')}</p>
-                        <input
-                            type="range"
-                            id='filtroPopularidad'
-                            className='entradaFiltro'
-                            min="0"
-                            max="5"
-                            value={filtro.popularidad}
-                            onChange={handleFiltro}
-                        />
-                        <p>{renderFiltroTexto(filtro.altura, 'Rango de Altura', '"')}</p>
-                        <input
-                            type="range"
-                            id='filtroAltura'
-                            className='entradaFiltro'
-                            min="0"
-                            max="30"
-                            value={filtro.altura}
-                            onChange={handleFiltro}
-                        />
-                        <p>{renderFiltroTexto(filtro.peso, 'Rango de Peso', ' lbs')}</p>
-                        <input
-                            type="range"
-                            id='filtroPeso'
-                            className='entradaFiltro'
-                            min="0"
-                            max="175"
-                            value={filtro.peso}
-                            onChange={handleFiltro}
-                        />
-                        <p>{renderFiltroTexto(filtro.vida, 'Rango de Vida', ' años')}</p>
-                        <input
-                            type="range"
-                            id='filtroVida'
-                            className='entradaFiltro'
-                            min="0"
-                            max="17"
-                            value={filtro.vida}
-                            onChange={handleFiltro}
-                        />
-                    </div>
+                )}
+            </div>
+            <div className="cuadroFiltro" id="cuadro-filtro">
+                <h2>Filtros de Búsqueda</h2>
+                <div className="filtros">
+                    <label htmlFor="filtroNombre">Nombre:</label>
+                    <input
+                        id="filtroNombre"
+                        className='entradaFiltro'
+                        type="search"
+                        value={filtro.nombre}
+                        onChange={e => cambiar('nombre', e.target.value)}
+                        placeholder="Buscar..."
+                    />
+                    <label htmlFor="filtroGrupo">Grupo:</label>
+                    <select
+                        id="filtroGrupo"
+                        className='entradaFiltro'
+                        value={filtro.grupo}
+                        onChange={e => cambiar('grupo', e.target.value)}>
+                        <option value="">Todos</option>
+                        {grupos.map(grupo => (
+                            <option key={grupo} value={grupo}>{grupo}</option>
+                        ))}
+                    </select>
+                    {rangos.map(({campo, id, titulo, max, texto}) => (
+                        <div key={campo}>
+                            <label htmlFor={id}>{titulo}: {texto(filtro[campo])}</label>
+                            <input
+                                type="range"
+                                id={id}
+                                className='entradaFiltro'
+                                min="0"
+                                max={max}
+                                value={filtro[campo]}
+                                aria-valuetext={texto(filtro[campo])}
+                                onChange={e => cambiar(campo, parseInt(e.target.value, 10))}
+                            />
+                        </div>
+                    ))}
                 </div>
             </div>
-        </>
+        </div>
     )
 }

@@ -10,11 +10,11 @@ import '../css/caracteristicas.css'
 export default function BloqueCaracteristicas({ listaCaracteristicas }) {
     return (
         <section className="seccion-caracteristicas">
-            <h1>CARACTERISTICAS</h1>
+            <h2>CARACTERÍSTICAS</h2>
             <div className="contenedor-caracteristicas">
-                {listaCaracteristicas.map((feature, index) => (
+                {listaCaracteristicas.map((feature) => (
                     <Caracteristica
-                        key={index}
+                        key={feature.title}
                         titulo={feature.title}
                         icon={feature.icon}
                         descripcion={feature.descripcion}

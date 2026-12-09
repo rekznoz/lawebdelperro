@@ -1,12 +1,10 @@
 import '../css/bloque.css'
-import {useContext, useEffect, useState} from "react"
+import {useEffect, useRef, useState} from "react"
 import {Link} from "react-router-dom"
 import fav from '../assets/fav.png'
 import rfav from '../assets/rfav.png'
-import {UsuarioC} from "../context/UsuarioC.jsx"
-import {obtenerFavoritos, sincronizarFavoritos} from "../config/FirebaseDB.jsx"
+import {useFavoritos} from "../context/FavoritosC.jsx"
 import Notificacion from "./Notificacion.jsx"
-
 
 /**
  * Componente que muestra una lista de razas de perros
@@ -14,71 +12,54 @@ import Notificacion from "./Notificacion.jsx"
  * @param {Array} atributos.mapaElementos - Lista de razas de perros
  * @returns {JSX.Element} Componente
  */
-export default function Bloque(atributos) {
+export default function Bloque({mapaElementos}) {
 
-    const {usuario} = useContext(UsuarioC)
-    const [favoritos, setFavoritos] = useState([])
-    const {mapaElementos} = atributos
+    const {esFavorito, alternarFavorito} = useFavoritos()
     const [mensaje, setMensaje] = useState('')
     const [tipo, setTipo] = useState('success')
+    const temporizador = useRef(null)
 
-    useEffect(() => {
-        if (usuario) {
-            obtenerFavoritos(usuario.uid).then(favs => setFavoritos(favs))
-        }
-    }, [usuario])
+    useEffect(() => () => clearTimeout(temporizador.current), [])
 
-    const agregarRemoverFavoritos = (elemento) => {
-        const idElemento = elemento["general"]["name"]
-        const nuevosFavoritos = favoritos.includes(idElemento)
-            ? favoritos.filter(fav => fav !== idElemento) // Elimina de favoritos
-            : [...favoritos, idElemento] // Agrega a favoritos
-
-        setFavoritos(nuevosFavoritos)
-
-        if (usuario) {
-            sincronizarFavoritos(usuario.uid, nuevosFavoritos) // Sincroniza con Firestore
-            setMensaje(`Raza ${nuevosFavoritos.includes(idElemento) ? 'agregada' : 'eliminada'} de favoritos`)
-            if (nuevosFavoritos.includes(idElemento)) {
-                setTipo('success')
-            } else {
-                setTipo('alert')
-            }
-            setTimeout(() => setMensaje(''), 2000)
-        }
+    const agregarRemoverFavoritos = (raza) => {
+        const yaEra = esFavorito(raza.id)
+        alternarFavorito(raza.id)
+        setMensaje(`${raza.general.name} ${yaEra ? 'eliminada de' : 'agregada a'} favoritos`)
+        setTipo(yaEra ? 'alert' : 'success')
+        clearTimeout(temporizador.current)
+        temporizador.current = setTimeout(() => setMensaje(''), 2000)
     }
 
     return (
         <>
             <Notificacion mensaje={mensaje} tipo={tipo}/>
             <ul className="contenedorRazas">
-                {mapaElementos.map(elemento => (
-                    <li className="cartaRazas" key={elemento["general"]["name"]}>
-                        <div className="header-container">
-                            {
-                                usuario
-                                    ? <img
-                                        src={favoritos.includes(elemento["general"]["name"])
-                                            ? fav // Icono de favorito activo
-                                            : rfav // Icono de favorito inactivo
-                                        }
-                                        alt="Favorito"
-                                        className="favorite-icon"
-                                        onClick={() => agregarRemoverFavoritos(elemento)}
-                                    />
-                                    : null
-                            }
-                            <h3>{elemento["general"]["name"]}</h3>
-                        </div>
-                        <div className="image-container">
-                            <Link to={`/razas/${elemento["id"]}`}>
-                                <img className="imagenPerroRazas" src={elemento["images"]["small"]["outdoors"]}
-                                     alt={elemento["general"]["name"]}/>
-                                <div className="descripcion">{elemento["general"]["shortDescription"]}</div>
-                            </Link>
-                        </div>
-                    </li>
-                    ))}
+                {mapaElementos.map(raza => {
+                    const favorito = esFavorito(raza.id)
+                    return (
+                        <li className="cartaRazas" key={raza.id}>
+                            <div className="header-container">
+                                <button
+                                    type="button"
+                                    className="boton-favorito"
+                                    onClick={() => agregarRemoverFavoritos(raza)}
+                                    aria-pressed={favorito}
+                                    aria-label={`${favorito ? 'Quitar' : 'Añadir'} ${raza.general.name} ${favorito ? 'de' : 'a'} favoritos`}
+                                >
+                                    <img src={favorito ? fav : rfav} alt="" className="favorite-icon"/>
+                                </button>
+                                <h2>{raza.general.name}</h2>
+                            </div>
+                            <div className="image-container">
+                                <Link to={`/razas/${raza.id}`}>
+                                    <img className="imagenPerroRazas" src={raza.images.small.outdoors}
+                                         alt={raza.general.name} loading="lazy" width="300" height="300"/>
+                                    <div className="descripcion">{raza.general.shortDescription}</div>
+                                </Link>
+                            </div>
+                        </li>
+                    )
+                })}
             </ul>
         </>
     )

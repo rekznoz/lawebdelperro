@@ -1,6 +1,8 @@
+import {useEffect} from "react"
 import {useLoaderData} from "react-router-dom"
 import '../css/raza.css'
 import Galeria from "../components/Galeria.jsx"
+import {librasAKg, pulgadasACm} from "../utils/unidades.js"
 
 /**
  * Componente que muestra la página de una raza
@@ -11,22 +13,26 @@ export default function Raza() {
 
     const {raza} = useLoaderData()
 
-    if (!raza) {
-        throw new Response('Error al obtener la raza', {status: 404})
-    }
-
+    const nombre = raza.general.name
     const imagenes = [
-        raza["images"]["large"]["indoors"],
-        raza["images"]["large"]["outdoors"],
-        raza["images"]["large"]["studio"]
+        {src: raza.images.large.indoors, alt: `${nombre} en casa`},
+        {src: raza.images.large.outdoors, alt: `${nombre} al aire libre`},
+        {src: raza.images.large.studio, alt: `${nombre} en estudio`},
     ]
+
+    useEffect(() => {
+        document.title = `${nombre} | La Web del Perro`
+        return () => {
+            document.title = 'La Web del Perro'
+        }
+    }, [nombre])
 
     return (
         <>
             <div id='area1'>
                 <div className="carta-texto-raza">
-                    <h2>{raza["general"]["name"]}</h2>
-                    <h3>{raza["general"]["shortDescription"]}</h3>
+                    <h1>{nombre}</h1>
+                    <h2>{raza.general.shortDescription}</h2>
                     <p>{raza["general"]["longDescription"]}</p>
                 </div>
             </div>
@@ -41,17 +47,17 @@ export default function Raza() {
                         </p>
                         <p><span className="negrita-raza">Popularidad:</span> {raza["general"]["popularity"]}
                         </p>
-                        <p><span className="negrita-raza">Altura:</span> {raza["general"]["height"]}</p>
-                        <p><span className="negrita-raza">Peso:</span> {raza["general"]["weight"]}</p>
+                        <p><span className="negrita-raza">Altura:</span> {pulgadasACm(raza.general.height)} cm</p>
+                        <p><span className="negrita-raza">Peso:</span> {librasAKg(raza.general.weight)} kg</p>
                         <p><span
-                            className="negrita-raza">Esperanza de vida:</span> {raza["general"]["lifespan"]}</p>
+                            className="negrita-raza">Esperanza de vida:</span> {raza.general.lifespan} años</p>
                     </div>
 
                     <div className="seccion-raza animacion-hover">
                         <h3>Físico</h3>
                         <p><span className="negrita-raza">Tamaño:</span> {raza["physical"]["size"]}</p>
                         <p><span
-                            className="negrita-raza">Esperanza de vida:</span> {raza["physical"]["lifespan"]}
+                            className="negrita-raza">Longevidad (1-5):</span> {raza["physical"]["lifespan"]}
                         </p>
                         <p><span
                             className="negrita-raza">Frecuencia de babeo:</span> {raza["physical"]["droolingFrequency"]}

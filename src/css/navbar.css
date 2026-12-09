@@ -51,7 +51,7 @@
     width: 100%;
 }
 
-.header .contenedorHeader h1 {
+.header .contenedorHeader .titulo {
     color: white;
     padding: 20px;
     font-size: 2.5em;
@@ -88,16 +88,16 @@
 
 /* Animacion del boton de Modo Oscuro */
 
-.enlacenav img {
+.enlacesnav img {
     transition: opacity 0.3s ease-in-out;
 }
 
-.enlacenav.fade img {
+.enlacesnav.fade img {
     opacity: 0.5;
 }
 
 @media screen and (max-width: 768px) {
-    .header .contenedorHeader h1 {
+    .header .contenedorHeader .titulo {
         font-size: 2em;
     }
 
@@ -128,7 +128,7 @@
 }
 
 @media screen and (max-width: 600px) {
-    .header .contenedorHeader h1 {
+    .header .contenedorHeader .titulo {
         font-size: 1.5em;
     }
 
@@ -156,4 +156,18 @@
         width: 30px;
         height: 30px;
     }
+}
+/* Botón de icono (modo oscuro) con el mismo aspecto que los enlaces */
+.boton-icono {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.enlacesnav a:focus-visible,
+.boton-icono:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 3px;
+    border-radius: 4px;
 }

@@ -4,7 +4,7 @@
     background-color: var(--fondo-principal);
 }
 
-.seccion-caracteristicas h1 {
+.seccion-caracteristicas h2 {
     text-transform: uppercase;
     font-size: 50px;
     color: var(--color-texto);
@@ -49,7 +49,7 @@
     object-fit: contain;
 }
 
-.caracteristica h2 {
+.caracteristica h3 {
     font-size: 20px;
     color: var(--color-texto);
     margin-bottom: 10px;
@@ -73,12 +73,12 @@
         gap: 20px;
     }
 
-    .seccion-caracteristicas h1 {
+    .seccion-caracteristicas h2 {
         font-size: 30px;
         padding-bottom: 5%
     }
 
-    .caracteristica h2 {
+    .caracteristica h3 {
         font-size: 1.5em;
     }
 

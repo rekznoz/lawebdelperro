@@ -105,3 +105,12 @@
         padding: 10px 18px;
     }
 }
+
+.respueta {
+    margin-bottom: 8px;
+}
+
+.boton-envio-test:disabled {
+    background-color: #7a8a99;
+    cursor: not-allowed;
+}

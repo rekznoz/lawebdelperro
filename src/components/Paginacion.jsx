@@ -10,32 +10,35 @@ import "../css/paginacion.css"
  * @param {Function} atributos.handlePageInput - Función para cambiar de página
  * @returns {JSX.Element} Componente
  */
-export default function Paginacion(atributos) {
-
-    const {pagina, totalPaginas, paginacion, pageNumbers, handlePageInput} = atributos
-
+export default function Paginacion({pagina, totalPaginas, paginacion, pageNumbers, handlePageInput}) {
     return (
-        <nav className="paginacion">
-
+        <nav className="paginacion" aria-label="Paginación">
             <div>
                 <button
-                    disabled={pagina === 1}
+                    type="button"
+                    disabled={pagina <= 1}
                     onClick={() => paginacion(pagina - 1)}
+                    aria-label="Página anterior"
                 >
                     &lt;-
                 </button>
-                {pageNumbers.map(pageNumber => (
+                {pageNumbers.map(numero => (
                     <button
-                        key={pageNumber}
-                        className={pagina === pageNumber ? "activo" : ""}
-                        onClick={() => paginacion(pageNumber)}
+                        type="button"
+                        key={numero}
+                        className={pagina === numero ? "activo" : ""}
+                        onClick={() => paginacion(numero)}
+                        aria-label={`Página ${numero}`}
+                        aria-current={pagina === numero ? "page" : undefined}
                     >
-                        {pageNumber}
+                        {numero}
                     </button>
                 ))}
                 <button
-                    disabled={pagina === totalPaginas}
+                    type="button"
+                    disabled={pagina >= totalPaginas}
                     onClick={() => paginacion(pagina + 1)}
+                    aria-label="Página siguiente"
                 >
                     -&gt;
                 </button>
@@ -49,11 +52,10 @@ export default function Paginacion(atributos) {
                     min="1"
                     max={totalPaginas}
                     onChange={handlePageInput}
-                    aria-label="Go to page"
+                    aria-label="Ir a la página"
                 />
                 <span> / {totalPaginas}</span>
             </div>
-
         </nav>
     )
 }

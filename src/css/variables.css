@@ -18,11 +18,11 @@
 
 .dark-mode {
     --color-linea-var-foto: #ff6a00;
-    --fondo-principal: #888888;
-    --fondo-formulario: #666666;
+    --fondo-principal: #3d3d3d;
+    --fondo-formulario: #2e2e2e;
     --color-texto: #ffffff;
 
-    --color-fondo-error1: #888888;
+    --color-fondo-error1: #3d3d3d;
     --color-fondo-error2: #123456;
     --color-letras-error1: #ffffff;
     --color-letras-error2: #ffffff;

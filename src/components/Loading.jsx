@@ -1,16 +1,11 @@
-// Componente de carga mientras se cargan los demás componentes
-import {Component} from "react"
-
 /**
- * Componente de carga
+ * Componente de carga mientras se cargan los demás componentes
  * @returns {JSX.Element} Componente
  */
-export class Loading extends Component {
-    render() {
-        return (
-            <div id="cargador">
-                <div id="spinner"></div>
-            </div>
-        )
-    }
+export function Loading() {
+    return (
+        <div id="cargador" role="status" aria-label="Cargando">
+            <div id="spinner"></div>
+        </div>
+    )
 }

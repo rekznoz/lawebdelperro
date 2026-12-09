@@ -11,7 +11,7 @@
     background-color: var(--fondo-formulario);
 }
 
-.carta-texto-raza h2, .carta-texto-raza h3 {
+.carta-texto-raza h1, .carta-texto-raza h2 {
     font-size: 1.8em;
     margin-bottom: 10px;
     text-align: center;
@@ -51,7 +51,7 @@
         padding: 10px;
     }
 
-    .carta-texto-raza h2 {
+    .carta-texto-raza h1 {
         font-size: 1.5em;
     }
 
@@ -61,7 +61,7 @@
 }
 
 @media (max-width: 400px) {
-    .carta-texto-raza h2 {
+    .carta-texto-raza h1 {
         font-size: 1.2em;
     }
 

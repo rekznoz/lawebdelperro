@@ -1,5 +1,4 @@
 import {useEffect, useRef, useState} from "react"
-import {Link} from "react-router-dom"
 
 /**
  * Componente que muestra un desarrollador
@@ -8,48 +7,29 @@ import {Link} from "react-router-dom"
  * @param {string} atributos.imagen - Imagen del desarrollador
  * @param {string} atributos.descripcion - Descripción del desarrollador
  * @param {string} atributos.color - Color de la carta
- * @param {string} atributos.perfil - Perfil del desarrollador
  * @returns {JSX.Element} Componente
  */
-export default function Desarrollador({nombre, imagen, descripcion, color, perfil}) {
+export default function Desarrollador({nombre, imagen, descripcion, color}) {
 
     const [isVisible, setIsVisible] = useState(false)
     const ref = useRef(null)
 
     useEffect(() => {
+        const elemento = ref.current
+        if (!elemento) return
         const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setIsVisible(true)
-                } else {
-                    setIsVisible(false)
-                }
-            },
-            {
-                threshold: 0.9,
-            }
+            ([entry]) => setIsVisible(entry.isIntersecting),
+            {threshold: 0.9}
         )
-
-        if (ref.current) {
-            observer.observe(ref.current)
-        }
-
-        return () => {
-            if (ref.current) {
-                observer.unobserve(ref.current)
-            }
-        }
+        observer.observe(elemento)
+        return () => observer.disconnect()
     }, [])
 
     return (
-        <div
-            className={`carta ${color} ${isVisible ? 'visible' : ''}`}
-            ref={ref}
-        >
-            <img src={imagen} alt="Avatar"/>
-            <h1>{nombre}</h1>
+        <div className={`carta ${color} ${isVisible ? 'visible' : ''}`} ref={ref}>
+            <img src={imagen} alt={`Avatar de ${nombre}`}/>
+            <h3>{nombre}</h3>
             <p>{descripcion}</p>
-            <button className="boton-perfil-desarrolladores"><Link to={`/perfil/${perfil}`}>Ver perfil</Link></button>
         </div>
     )
 }

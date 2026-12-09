@@ -1,61 +1,63 @@
-import {useEffect, useState} from "react"
+import {useEffect, useRef, useState} from "react"
 import '../css/galeria.css'
 
 /**
  * Componente que muestra una galería de imágenes
  * @param {Object} atributos - Atributos del componente
- * @param {Array} atributos.imagenes - Lista de imágenes
+ * @param {Array<{src: string, alt: string}>} atributos.imagenes - Lista de imágenes
  * @returns {JSX.Element} Componente
  */
-export default function Galeria({ imagenes }) {
+export default function Galeria({imagenes}) {
 
-    const [ImagenSeleccionada, setImagenSeleccionada] = useState(null)
+    const [seleccionada, setSeleccionada] = useState(null)
+    const botonCerrar = useRef(null)
+    const ultimoFoco = useRef(null)
 
-    const handleImagenSeleccionada = (imagen) => {
-        setImagenSeleccionada(imagen)
+    const abrir = (imagen, evento) => {
+        ultimoFoco.current = evento.currentTarget
+        setSeleccionada(imagen)
     }
 
-    const handleCerrarImagen = () => {
-        setImagenSeleccionada(null)
-    }
+    const cerrar = () => setSeleccionada(null)
 
     useEffect(() => {
-        if (ImagenSeleccionada) {
-            // Bloquear el scroll del body
-            document.body.style.overflow = 'hidden'
-        } else {
-            // Restaurar el scroll cuando el modal se cierra
-            document.body.style.overflow = 'auto'
-        }
+        if (!seleccionada) return
 
-        // Limpiar el estilo cuando el componente se desmonte
-        return () => {
-            document.body.style.overflow = 'auto'
+        document.body.style.overflow = 'hidden'
+        botonCerrar.current?.focus()
+
+        const alPulsarTecla = (evento) => {
+            if (evento.key === 'Escape') cerrar()
         }
-    }, [ImagenSeleccionada])
+        document.addEventListener('keydown', alPulsarTecla)
+
+        return () => {
+            document.body.style.overflow = ''
+            document.removeEventListener('keydown', alPulsarTecla)
+            ultimoFoco.current?.focus()
+        }
+    }, [seleccionada])
 
     return (
         <div className="seccion-galeria">
-            <h3>Imágenes</h3>
+            <h2>Imágenes</h2>
 
             <div className="galeria-raza">
-                {/* Mostrar miniaturas de imágenes */}
-                {imagenes.map((image, index) => (
-                    <img
-                        key={index}
-                        src={image}
-                        alt={`Image ${index}`}
-                        onClick={() => handleImagenSeleccionada(image)}
-                        className="muestra"
-                    />
+                {imagenes.map(imagen => (
+                    <button type="button" key={imagen.src} className="boton-muestra"
+                            onClick={(e) => abrir(imagen, e)} aria-label={`Ampliar: ${imagen.alt}`}>
+                        <img src={imagen.src} alt={imagen.alt} className="muestra" loading="lazy"/>
+                    </button>
                 ))}
             </div>
 
-            {/* Mostrar la imagen grande si se ha seleccionado */}
-            {ImagenSeleccionada && (
-                <div className="modal-raza" onClick={handleCerrarImagen}>
-                    <div className="modal-contenido-raza">
-                        <img src={ImagenSeleccionada} alt="Selected" className="imagen-grande"/>
+            {seleccionada && (
+                <div className="modal-raza" onClick={cerrar} role="dialog" aria-modal="true"
+                     aria-label={seleccionada.alt}>
+                    <div className="modal-contenido-raza" onClick={e => e.stopPropagation()}>
+                        <button type="button" ref={botonCerrar} className="cerrar-modal-raza" onClick={cerrar}
+                                aria-label="Cerrar imagen">×</button>
+                        <img src={seleccionada.src} alt={seleccionada.alt} className="imagen-grande"/>
                     </div>
                 </div>
             )}

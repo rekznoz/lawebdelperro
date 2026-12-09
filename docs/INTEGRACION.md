@@ -9,7 +9,7 @@ de **Codigo** no se muestran correctamente en **GitHub Pages**. 😊
 
 ### **🌐 Integración de la API en el Sitio Web de Razas de Perros 🐶**
 
-La API [Dog Registry](https://registry.dog/api/v1) permite que nuestra aplicación acceda en tiempo real a información
+La API de [Open Dog Registry](https://registry.dog/) (`https://v1-3k26ucvzka-uc.a.run.app`) permite que nuestra aplicación acceda en tiempo real a información
 sobre razas de perros, enriquecida por la colaboración de una comunidad de usuarios. A continuación, se describen los
 pasos clave para integrar esta API de manera efectiva.
 
@@ -17,7 +17,9 @@ pasos clave para integrar esta API de manera efectiva.
 
 ## **1️⃣ Conexión a la API 🔗**
 
-Para interactuar con la API, utilizamos el endpoint principal: `https://registry.dog/api/v1`.
+Para interactuar con la API, utilizamos el endpoint principal: `https://v1-3k26ucvzka-uc.a.run.app`.
+Se puede cambiar con la variable de entorno `VITE_RAZAS_API_URL` (ver `.env.example`).
+La lista se descarga una sola vez por visita y se comparte entre todas las páginas (`src/hooks/GetRazas.jsx`).
 
 Hemos implementado solicitudes usando la función `fetch` para obtener datos dinámicos desde la API.
 

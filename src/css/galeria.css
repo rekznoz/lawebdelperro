@@ -9,7 +9,7 @@
 
 }
 
-.seccion-galeria h3 {
+.seccion-galeria h2 {
     font-size: 1.5em;
     color: var(--color-texto);
     margin-bottom: 15px;
@@ -83,4 +83,32 @@
     .modal-contenido-raza {
         width: 90%;
     }
+}
+.boton-muestra {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.boton-muestra:focus-visible,
+.cerrar-modal-raza:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 2px;
+}
+
+.cerrar-modal-raza {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
 }

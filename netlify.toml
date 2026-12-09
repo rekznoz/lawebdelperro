@@ -2,8 +2,8 @@
   publish = "dist"
   command = "npm run build"
 
+# SPA: cualquier ruta que no sea un archivo existente sirve index.html
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
-  force = true

@@ -192,10 +192,11 @@ características de la raza y las circunstancias del propietario.
 **Objetivo:** Permitir a los usuarios marcar y organizar las razas que les interesan para futuras consultas y
 comparaciones.
 
-### 6. 📖 **Perfil de Usuario**
+### 6. 💾 **Sin cuentas ni base de datos**
 
-- **Creación de perfiles de usuario** para personalizar la experiencia y guardar preferencias:
-    - 📝 **Información personal**: Nombre, correo electrónico, dirección, etc.
+- La web es estática: los datos vienen de la API de razas y los favoritos y el modo oscuro se guardan en el
+  navegador (`localStorage`), sin registro ni servidor propio.
+- El formulario de contacto se envía con **Netlify Forms**.
 
 ---
 

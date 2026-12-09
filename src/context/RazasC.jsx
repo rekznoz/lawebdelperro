@@ -1,12 +1,9 @@
-// UserContext.js
-import { createContext, useState, useContext, useEffect } from 'react'
-import { getRazas } from '../hooks/GetRazas.jsx' // Asegúrate de importar tu función getRazas
+import {createContext, useContext, useEffect, useState} from 'react'
+import {getRazas} from '../hooks/GetRazas.jsx'
 
-const RazaContext = createContext([])
+const RazaContext = createContext({razas: null, loading: true, error: null})
 
-export const useRazaContext = () => {
-    return useContext(RazaContext)
-}
+export const useRazaContext = () => useContext(RazaContext)
 
 /**
  * Proveedor de razas
@@ -14,36 +11,23 @@ export const useRazaContext = () => {
  * @param {Object} props.children - Componentes hijos
  * @returns {JSX.Element} Componente
  */
-export const RazasProvider = ({ children }) => {
-    const [razas, setRazas] = useState(null)
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState(null)
+export const RazasProvider = ({children}) => {
+    const [estado, setEstado] = useState({razas: null, loading: true, error: null})
 
     useEffect(() => {
-
-        const fetchRazas = async () => {
-            try {
-                setLoading(true)
-                const result = await getRazas()
-                setRazas(result.razas)
-                setError(result.error || null)
-            } catch (error) {
-                setError(error.message)
-            } finally {
-                setLoading(false)
+        let activo = true
+        getRazas().then(({razas, error}) => {
+            if (activo) {
+                setEstado({razas, loading: false, error: error || null})
             }
+        })
+        return () => {
+            activo = false
         }
-
-        // Solo llamar la funcion si las razas no están almacenadas
-        if (!razas) {
-            fetchRazas()
-        } else {
-            setLoading(false)
-        }
-    }, [razas])
+    }, [])
 
     return (
-        <RazaContext.Provider value={{ razas, loading, error }}>
+        <RazaContext.Provider value={estado}>
             {children}
         </RazaContext.Provider>
     )

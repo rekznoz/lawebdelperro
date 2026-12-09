@@ -9,7 +9,7 @@ import {Formik} from 'formik'
 import {object, string, array} from 'yup'
 // https://www.npmjs.com/package/yup
 
-const forumarioDefecto = {
+const formularioDefecto = {
     nombre: '',
     email: '',
     telefono: '',
@@ -22,24 +22,22 @@ const forumarioDefecto = {
 const validationSchema = object({
     nombre: string()
         .trim()
-        .matches(/^[a-zA-Z\s]*$/, 'El nombre solo puede contener letras y espacios')
+        .matches(/^[\p{L}\s'-]*$/u, 'El nombre solo puede contener letras y espacios')
         .required('El campo nombre es obligatorio')
         .min(3, 'El nombre debe tener al menos 3 caracteres')
         .max(50, 'El nombre debe tener como máximo 50 caracteres'),
     email: string()
         .trim()
         .lowercase()
-        .matches(/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/, 'El email no es válido')
         .required('El campo email es obligatorio')
         .email('El email no es válido'),
     telefono: string()
         .trim()
-        .matches(/^[0-9]*$/, 'El teléfono solo puede contener números')
+        .matches(/^\+?[0-9\s]*$/, 'El teléfono solo puede contener números')
         .required('El campo teléfono es obligatorio')
         .min(8, 'El teléfono debe tener al menos 8 caracteres')
         .max(15, 'El teléfono debe tener como máximo 15 caracteres'),
-    intereses: array()
-        .required('El campo intereses es obligatorio'),
+    intereses: array().of(string()),
     razaFavorita: string()
         .required('El campo raza favorita es obligatorio'),
     mensaje: string()
@@ -56,25 +54,36 @@ const contieneInteres = (intereses, interes) => {
  */
 export default function Contacto() {
 
-    const onSubmit = (values, funciones) => {
-        const {nombre, email, telefono, intereses, tienePerros, razaFavorita, mensaje} = values
-        const {resetForm} = funciones
-        Swal.fire({
-            title: 'Mensaje Enviado',
-            text: `Gracias por contactarnos ${nombre}.`,
-            icon: 'success',
-            confirmButtonText: 'Aceptar'
-        })
-
-        console.log('Nombre:', nombre)
-        console.log('Email:', email)
-        console.log('Teléfono:', telefono)
-        console.log('Intereses:', intereses)
-        console.log('Tiene perros:', tienePerros)
-        console.log('Raza favorita:', razaFavorita)
-        console.log('Mensaje:', mensaje)
-
-        resetForm()
+    // Envío con Netlify Forms (el formulario oculto que Netlify detecta está en index.html)
+    const onSubmit = async (values, {resetForm}) => {
+        try {
+            const response = await fetch('/', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: new URLSearchParams({
+                    'form-name': 'contacto',
+                    ...values,
+                    intereses: values.intereses.join(', '),
+                }).toString(),
+            })
+            if (!response.ok) {
+                throw new Error(`Estado ${response.status}`)
+            }
+            await Swal.fire({
+                title: 'Mensaje Enviado',
+                text: `Gracias por contactarnos, ${values.nombre}.`,
+                icon: 'success',
+                confirmButtonText: 'Aceptar'
+            })
+            resetForm()
+        } catch {
+            Swal.fire({
+                title: 'No se pudo enviar',
+                text: 'Inténtalo de nuevo en unos minutos.',
+                icon: 'error',
+                confirmButtonText: 'Aceptar'
+            })
+        }
     }
 
     return (
@@ -83,7 +92,7 @@ export default function Contacto() {
                 <h1>Contacto</h1>
             </div>
             <div id='area2'>
-                <Formik initialValues={forumarioDefecto} validationSchema={validationSchema} onSubmit={onSubmit}>
+                <Formik initialValues={formularioDefecto} validationSchema={validationSchema} onSubmit={onSubmit}>
                     {({ values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting }) => (
                         <div className="contFormContacto">
                             <h3>¿Tienes alguna duda o comentario sobre razas de perros?</h3>
@@ -92,7 +101,7 @@ export default function Contacto() {
 
                                 <div className="opciones">
                                     <label htmlFor="nombre"><span className='requiere'>*</span> Nombre:</label>
-                                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo"
+                                    <input type="text" id="nombre" name="nombre" autoComplete="name" placeholder="Tu nombre completo"
                                            value={values.nombre}
                                            onBlur={handleBlur} onChange={handleChange}/>
                                     {touched.nombre && errors.nombre ? <p className="FormError">{errors.nombre}</p> : null}
@@ -101,7 +110,7 @@ export default function Contacto() {
                                 <div className="opciones">
                                     <label htmlFor="email"><span className='requiere'>*</span> Correo
                                         Electrónico:</label>
-                                    <input type="email" id="email" name="email" placeholder="Tu correo electrónico"
+                                    <input type="email" id="email" name="email" autoComplete="email" placeholder="Tu correo electrónico"
                                            value={values.email} onBlur={handleBlur} onChange={handleChange}/>
                                     {touched.email && errors.email ? <p className="FormError">{errors.email}</p> : null}
                                 </div>
@@ -109,7 +118,7 @@ export default function Contacto() {
                                 <div className="opciones">
                                     <label htmlFor="telefono"><span className='requiere'>*</span> Número de
                                         Teléfono:</label>
-                                    <input type="number" id="telefono" name="telefono"
+                                    <input type="tel" id="telefono" name="telefono" autoComplete="tel"
                                            placeholder="Tu número de teléfono"
                                            value={values.telefono} onBlur={handleBlur} onChange={handleChange}/>
                                     {touched.telefono && errors.telefono ? <p className="FormError">{errors.telefono}</p> : null}
@@ -161,7 +170,8 @@ export default function Contacto() {
                                 <div className="opciones">
                                     <label htmlFor="razaFavorita"><span className='requiere'>*</span> Raza de Perro
                                         Favorita:</label>
-                                    <select id="razaFavorita" name="razaFavorita" onBlur={handleBlur} onChange={handleChange}>
+                                    <select id="razaFavorita" name="razaFavorita" value={values.razaFavorita} onBlur={handleBlur}
+                                            onChange={handleChange}>
                                         <option value="">Selecciona una raza</option>
                                         <option value="labrador">Labrador Retriever</option>
                                         <option value="pastorAleman">Pastor Alemán</option>
